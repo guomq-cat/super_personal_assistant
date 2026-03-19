@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DayDayUP 超级个人助理 — 宣传海报</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #0a0a0f;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .poster {
+    width: 900px;
+    background: linear-gradient(135deg, #0d1117 0%, #0f1923 50%, #0d1117 100%);
+    border: 1px solid rgba(16,163,127,0.3);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 80px rgba(16,163,127,0.15), 0 0 200px rgba(16,163,127,0.05);
+  }
+
+  /* 背景装饰 */
+  .poster::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(16,163,127,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .poster::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* 顶部 Hero */
+  .hero {
+    padding: 60px 60px 40px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(16,163,127,0.15);
+    border: 1px solid rgba(16,163,127,0.4);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: #10a37f;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: #10a37f;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero-icon {
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ffffff 0%, #10a37f 50%, #6366f1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+
+  .hero h2 {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 4px;
+    margin-bottom: 24px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* 分隔线 */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(16,163,127,0.3), transparent);
+    margin: 0 60px;
+  }
+
+  /* 核心数据 */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding: 32px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 16px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: #10a37f;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* 七大领域 */
+  .section {
+    padding: 32px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-title {
+    font-size: 11px;
+    color: #10a37f;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(16,163,127,0.2);
+  }
+
+  .domains {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+
+  .domain-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 14px 8px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .domain-card:hover {
+    background: rgba(16,163,127,0.1);
+    border-color: rgba(16,163,127,0.3);
+  }
+
+  .domain-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+  .domain-name { font-size: 11px; color: rgba(255,255,255,0.6); line-height: 1.3; }
+
+  /* 核心特性 */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent, #10a37f), transparent);
+  }
+
+  .feature-card.accent-green { --accent: #10a37f; }
+  .feature-card.accent-blue  { --accent: #6366f1; }
+  .feature-card.accent-purple{ --accent: #a855f7; }
+  .feature-card.accent-orange{ --accent: #f59e0b; }
+  .feature-card.accent-red   { --accent: #ef4444; }
+  .feature-card.accent-cyan  { --accent: #06b6d4; }
+
+  .feature-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .feature-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .feature-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+  }
+
+  /* 技术栈 */
+  .tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tech-tag {
+    background: rgba(99,102,241,0.1);
+    border: 1px solid rgba(99,102,241,0.25);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .tech-tag.green {
+    background: rgba(16,163,127,0.1);
+    border-color: rgba(16,163,127,0.25);
+  }
+
+  /* 架构图 */
+  .arch {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+  }
+
+  .arch .hl { color: #10a37f; }
+  .arch .hl2 { color: #6366f1; }
+  .arch .hl3 { color: #f59e0b; }
+
+  /* 底部 */
+  .footer {
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-logo {
+    font-size: 28px;
+    filter: drop-shadow(0 0 10px rgba(16,163,127,0.5));
+  }
+
+  .footer-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .footer-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 2px;
+  }
+
+  .footer-right {
+    text-align: right;
+  }
+
+  .footer-version {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-slogan {
+    font-size: 14px;
+    color: #10a37f;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* 隐私强调 */
+  .privacy-banner {
+    background: linear-gradient(135deg, rgba(16,163,127,0.08), rgba(99,102,241,0.08));
+    border: 1px solid rgba(16,163,127,0.2);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .privacy-icon { font-size: 32px; flex-shrink: 0; }
+
+  .privacy-text h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .privacy-text p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  .privacy-badges {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .privacy-badge {
+    background: rgba(16,163,127,0.15);
+    border: 1px solid rgba(16,163,127,0.3);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: #10a37f;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="badge">
+      <div class="badge-dot"></div>
+      本地优先 · 隐私保护 · 开源免费
+    </div>
+    <div class="hero-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="80" height="80" style="filter:drop-shadow(0 0 18px rgba(232,66,10,0.7))">
+        <defs>
+          <radialGradient id="bodyGrad" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#ff6b35"/><stop offset="50%" stop-color="#e8420a"/><stop offset="100%" stop-color="#9b1a00"/></radialGradient>
+          <radialGradient id="clawGrad" cx="50%" cy="30%" r="60%"><stop offset="0%" stop-color="#ff8c5a"/><stop offset="100%" stop-color="#c23000"/></radialGradient>
+          <linearGradient id="bellyGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffb380"/><stop offset="100%" stop-color="#e8420a"/></linearGradient>
+          <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#00ffcc"/><stop offset="60%" stop-color="#00cc99"/><stop offset="100%" stop-color="#006644"/></radialGradient>
+          <filter id="eyeF"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="#0d1117" stroke="#e8420a" stroke-width="1.5" opacity="0.9"/>
+        <!-- 尾扇 -->
+        <ellipse cx="100" cy="168" rx="10" ry="14" fill="url(#bodyGrad)"/>
+        <ellipse cx="82" cy="163" rx="9" ry="12" fill="url(#bodyGrad)" transform="rotate(-20,82,163)"/>
+        <ellipse cx="118" cy="163" rx="9" ry="12" fill="url(#bodyGrad)" transform="rotate(20,118,163)"/>
+        <ellipse cx="67" cy="156" rx="7" ry="10" fill="#c23000" transform="rotate(-35,67,156)"/>
+        <ellipse cx="133" cy="156" rx="7" ry="10" fill="#c23000" transform="rotate(35,133,156)"/>
+        <!-- 腹部节段 -->
+        <ellipse cx="100" cy="152" rx="16" ry="7" fill="url(#bodyGrad)"/><ellipse cx="100" cy="152" rx="14" ry="5" fill="url(#bellyGrad)" opacity="0.5"/>
+        <ellipse cx="100" cy="140" rx="18" ry="7" fill="url(#bodyGrad)"/><ellipse cx="100" cy="140" rx="16" ry="5" fill="url(#bellyGrad)" opacity="0.5"/>
+        <ellipse cx="100" cy="128" rx="20" ry="7" fill="url(#bodyGrad)"/><ellipse cx="100" cy="128" rx="18" ry="5" fill="url(#bellyGrad)" opacity="0.5"/>
+        <ellipse cx="100" cy="116" rx="22" ry="7" fill="url(#bodyGrad)"/><ellipse cx="100" cy="116" rx="20" ry="5" fill="url(#bellyGrad)" opacity="0.5"/>
+        <ellipse cx="100" cy="104" rx="24" ry="8" fill="url(#bodyGrad)"/><ellipse cx="100" cy="104" rx="22" ry="6" fill="url(#bellyGrad)" opacity="0.5"/>
+        <!-- 步足 -->
+        <g stroke="#c23000" stroke-width="1.5" fill="none" opacity="0.85">
+          <path d="M 80 108 Q 62 112 55 122"/><path d="M 80 116 Q 61 122 53 134"/>
+          <path d="M 80 124 Q 62 132 55 144"/><path d="M 80 132 Q 63 140 58 152"/>
+          <path d="M 120 108 Q 138 112 145 122"/><path d="M 120 116 Q 139 122 147 134"/>
+          <path d="M 120 124 Q 138 132 145 144"/><path d="M 120 132 Q 137 140 142 152"/>
+        </g>
+        <!-- 头胸甲 -->
+        <path d="M 68 100 Q 65 75 72 60 Q 80 45 100 42 Q 120 45 128 60 Q 135 75 132 100 Q 128 112 100 115 Q 72 112 68 100 Z" fill="url(#bodyGrad)"/>
+        <path d="M 80 55 Q 100 48 120 55 Q 115 50 100 48 Q 85 50 80 55 Z" fill="white" opacity="0.15"/>
+        <path d="M 100 45 L 100 112" stroke="#9b1a00" stroke-width="1" opacity="0.4"/>
+        <path d="M 75 70 Q 100 67 125 70" stroke="#9b1a00" stroke-width="0.8" fill="none" opacity="0.4"/>
+        <path d="M 72 85 Q 100 82 128 85" stroke="#9b1a00" stroke-width="0.8" fill="none" opacity="0.4"/>
+        <!-- 左大螯 -->
+        <path d="M 72 80 Q 52 72 42 65 Q 36 60 34 55" stroke="url(#clawGrad)" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M 34 55 Q 24 44 22 36 Q 20 28 26 26 Q 32 24 36 30 Q 40 36 38 44 Q 36 50 34 55 Z" fill="url(#clawGrad)"/>
+        <path d="M 34 55 Q 20 56 16 62 Q 12 68 16 72 Q 20 76 26 72 Q 32 68 34 62 Q 35 58 34 55 Z" fill="url(#clawGrad)"/>
+        <path d="M 28 30 Q 24 36 24 42" stroke="#ff8c5a" stroke-width="2" fill="none" opacity="0.5" stroke-linecap="round"/>
+        <!-- 右大螯 -->
+        <path d="M 128 80 Q 148 72 158 65 Q 164 60 166 55" stroke="url(#clawGrad)" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M 166 55 Q 176 44 178 36 Q 180 28 174 26 Q 168 24 164 30 Q 160 36 162 44 Q 164 50 166 55 Z" fill="url(#clawGrad)"/>
+        <path d="M 166 55 Q 180 56 184 62 Q 188 68 184 72 Q 180 76 174 72 Q 168 68 166 62 Q 165 58 166 55 Z" fill="url(#clawGrad)"/>
+        <path d="M 172 30 Q 176 36 176 42" stroke="#ff8c5a" stroke-width="2" fill="none" opacity="0.5" stroke-linecap="round"/>
+        <!-- 触角 -->
+        <g stroke="#ff6b35" stroke-width="1.2" fill="none" opacity="0.9">
+          <path d="M 86 48 Q 70 35 50 20 Q 35 10 20 8"/>
+          <path d="M 114 48 Q 130 35 150 20 Q 165 10 180 8"/>
+          <path d="M 88 50 Q 75 42 65 38"/>
+          <path d="M 112 50 Q 125 42 135 38"/>
+        </g>
+        <circle cx="86" cy="48" r="2" fill="#ff8c5a"/><circle cx="114" cy="48" r="2" fill="#ff8c5a"/>
+        <!-- 眼睛 -->
+        <g filter="url(#eyeF)">
+          <line x1="90" y1="52" x2="84" y2="46" stroke="#c23000" stroke-width="2.5"/>
+          <line x1="110" y1="52" x2="116" y2="46" stroke="#c23000" stroke-width="2.5"/>
+          <circle cx="83" cy="44" r="5.5" fill="#003322"/>
+          <circle cx="83" cy="44" r="4.5" fill="url(#eyeGlow)"/>
+          <circle cx="83" cy="44" r="2" fill="#00ffcc" opacity="0.9"/>
+          <circle cx="81.5" cy="42.5" r="1" fill="white" opacity="0.7"/>
+          <circle cx="117" cy="44" r="5.5" fill="#003322"/>
+          <circle cx="117" cy="44" r="4.5" fill="url(#eyeGlow)"/>
+          <circle cx="117" cy="44" r="2" fill="#00ffcc" opacity="0.9"/>
+          <circle cx="115.5" cy="42.5" r="1" fill="white" opacity="0.7"/>
+        </g>
+        <!-- 额角 -->
+        <path d="M 96 44 L 100 30 L 104 44" fill="#c23000"/>
+        <path d="M 100 30 L 100 26" stroke="#ff6b35" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- 眼睛发光环 -->
+        <circle cx="83" cy="44" r="7" fill="none" stroke="#00ffcc" stroke-width="0.5" opacity="0.5"/>
+        <circle cx="117" cy="44" r="7" fill="none" stroke="#00ffcc" stroke-width="0.5" opacity="0.5"/>
+      </svg>
+    </div>
+    <h1>DayDayUP 超级个人助理</h1>
+    <h2>DayDayUP Super Personal Assistant</h2>
+    <p class="hero-desc">
+      全方位个人智能助理系统，七大生活领域一站式覆盖。<br>
+      所有数据本地存储，所有推理本地执行，真正属于你的 AI。
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag">🔒 AES-256-GCM 加密</span>
+      <span class="hero-tag">⚡ 无限制 Token</span>
+      <span class="hero-tag">📡 完全离线可用</span>
+      <span class="hero-tag">🧠 自动微调进化</span>
+      <span class="hero-tag">🌐 Web + CLI 双入口</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 核心数据 -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-num">7</div>
+      <div class="stat-label">智能领域</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">功能面板</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">148</div>
+      <div class="stat-label">测试用例</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">本地 Token</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 七大领域 -->
+  <div class="section">
+    <div class="section-title">七大智能领域</div>
+    <div class="domains">
+      <div class="domain-card">
+        <span class="domain-icon">⏰</span>
+        <div class="domain-name">时间管理</div>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">💰</span>
+        <div class="domain-name">财富规划</div>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">🏥</span>
+        <div class="domain-name">健康规划</div>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">👶</span>
+        <div class="domain-name">儿童教育</div>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">📚</span>
+        <div class="domain-name">学业辅导</div>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">🤝</span>
+        <div class="domain-name">社交辅助</div>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">💼</span>
+        <div class="domain-name">专业工作</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心特性 -->
+  <div class="section" style="padding-top:0">
+    <div class="section-title">核心技术特性</div>
+
+    <!-- 隐私横幅 -->
+    <div class="privacy-banner">
+      <span class="privacy-icon">🛡️</span>
+      <div class="privacy-text">
+        <h3>数据主权，完全属于你</h3>
+        <p>所有个人数据存储于本地设备，AES-256-GCM 加密保护。<br>模型推理、安全审查、知识检索全部在本地完成，不上传任何数据。</p>
+      </div>
+      <div class="privacy-badges">
+        <span class="privacy-badge">本地推理</span>
+        <span class="privacy-badge">零数据上传</span>
+        <span class="privacy-badge">离线可用</span>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature-card accent-green">
+        <span class="feature-icon">🧠</span>
+        <div class="feature-title">智能领域路由</div>
+        <div class="feature-desc">自动识别消息所属领域，路由至对应专业模型，支持多领域消息识别与标注</div>
+      </div>
+      <div class="feature-card accent-blue">
+        <span class="feature-icon">📖</span>
+        <div class="feature-title">RAG 知识库增强</div>
+        <div class="feature-desc">向量语义检索 + BM25 + RRF 重排序，支持 PDF/图片/音频多格式导入</div>
+      </div>
+      <div class="feature-card accent-purple">
+        <span class="feature-icon">🔬</span>
+        <div class="feature-title">多模态理解</div>
+        <div class="feature-desc">本地 VLM 图片理解、Whisper 语音识别、CLIP 跨模态向量嵌入</div>
+      </div>
+      <div class="feature-card accent-orange">
+        <span class="feature-icon">⚡</span>
+        <div class="feature-title">分领域自动微调</div>
+        <div class="feature-desc">基于用户数据自动触发 LoRA 微调，七领域独立适配器，服务不中断</div>
+      </div>
+      <div class="feature-card accent-cyan">
+        <span class="feature-icon">🔗</span>
+        <div class="feature-title">跨领域智能关联</div>
+        <div class="feature-desc">分析财务压力↔健康状态、工作效率↔睡眠质量等跨领域隐藏关联</div>
+      </div>
+      <div class="feature-card accent-red">
+        <span class="feature-icon">📈</span>
+        <div class="feature-title">进化可感知</div>
+        <div class="feature-desc">👍/👎 反馈驱动持续优化，月度进化报告，满意度趋势可视化</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 技术栈 -->
+  <div class="section" style="padding-top:0">
+    <div class="section-title">技术栈</div>
+    <div class="tech-grid">
+      <span class="tech-tag green">TypeScript / Node.js</span>
+      <span class="tech-tag green">Express 5</span>
+      <span class="tech-tag green">C++ 高性能后端</span>
+      <span class="tech-tag">Ollama</span>
+      <span class="tech-tag">DeepSeek-R1</span>
+      <span class="tech-tag">Claude / Qwen / ERNIE</span>
+      <span class="tech-tag">AES-256-GCM</span>
+      <span class="tech-tag">LoRA Adapter</span>
+      <span class="tech-tag">CLIP Embedder</span>
+      <span class="tech-tag">Whisper STT</span>
+      <span class="tech-tag">Vitest · 148 Tests</span>
+      <span class="tech-tag">Semantic Scholar API</span>
+      <span class="tech-tag">PaperBanana</span>
+      <span class="tech-tag">AgentSkills</span>
+    </div>
+  </div>
+
+  <!-- 架构简图 -->
+  <div class="section" style="padding-top:0">
+    <div class="section-title">系统架构</div>
+    <div class="arch">
+      <span class="hl">[ Web UI · 10 面板 ]</span>  ←→  <span class="hl">[ CLI ]</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↕ HTTP API<br>
+      <span class="hl2">[ TypeScript 主后端 (Express 5) ]</span><br>
+      &nbsp;&nbsp;Domain Router · RAG Engine · Safety Guard · Proactive Engine<br>
+      &nbsp;&nbsp;Finance · Health · Evolution · Audit · Cross-Domain Analyzer<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↕<br>
+      <span class="hl3">[ LLM 多后端层 ]</span>  Ollama(本地) | DeepSeek | Claude | Qwen | ...<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↕<br>
+      <span class="hl">[ 本地数据存储 · AES-256-GCM ]</span>  会话 · 健康 · 财务 · 知识库
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer">
+    <div class="footer-left">
+      <span class="footer-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="36" height="36" style="filter:drop-shadow(0 0 8px rgba(232,66,10,0.6))">
+          <defs>
+            <radialGradient id="fg1" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#ff6b35"/><stop offset="100%" stop-color="#9b1a00"/></radialGradient>
+            <radialGradient id="fg2" cx="50%" cy="30%" r="60%"><stop offset="0%" stop-color="#ff8c5a"/><stop offset="100%" stop-color="#c23000"/></radialGradient>
+            <radialGradient id="fg3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#00ffcc"/><stop offset="100%" stop-color="#006644"/></radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="#0d1117" stroke="#e8420a" stroke-width="1.5"/>
+          <ellipse cx="100" cy="168" rx="10" ry="14" fill="url(#fg1)"/>
+          <ellipse cx="82" cy="163" rx="9" ry="12" fill="url(#fg1)" transform="rotate(-20,82,163)"/>
+          <ellipse cx="118" cy="163" rx="9" ry="12" fill="url(#fg1)" transform="rotate(20,118,163)"/>
+          <ellipse cx="100" cy="140" rx="18" ry="7" fill="url(#fg1)"/>
+          <ellipse cx="100" cy="116" rx="22" ry="7" fill="url(#fg1)"/>
+          <ellipse cx="100" cy="104" rx="24" ry="8" fill="url(#fg1)"/>
+          <g stroke="#c23000" stroke-width="1.5" fill="none" opacity="0.8">
+            <path d="M 80 108 Q 62 112 55 122"/><path d="M 80 124 Q 62 132 55 144"/>
+            <path d="M 120 108 Q 138 112 145 122"/><path d="M 120 124 Q 138 132 145 144"/>
+          </g>
+          <path d="M 68 100 Q 65 75 72 60 Q 80 45 100 42 Q 120 45 128 60 Q 135 75 132 100 Q 128 112 100 115 Q 72 112 68 100 Z" fill="url(#fg1)"/>
+          <path d="M 72 80 Q 52 72 34 55" stroke="url(#fg2)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M 34 55 Q 24 44 22 36 Q 20 28 26 26 Q 32 24 36 30 Q 40 36 38 44 Q 36 50 34 55 Z" fill="url(#fg2)"/>
+          <path d="M 34 55 Q 20 56 16 62 Q 12 68 16 72 Q 20 76 26 72 Q 32 68 34 62 Q 35 58 34 55 Z" fill="url(#fg2)"/>
+          <path d="M 128 80 Q 148 72 166 55" stroke="url(#fg2)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M 166 55 Q 176 44 178 36 Q 180 28 174 26 Q 168 24 164 30 Q 160 36 162 44 Q 164 50 166 55 Z" fill="url(#fg2)"/>
+          <path d="M 166 55 Q 180 56 184 62 Q 188 68 184 72 Q 180 76 174 72 Q 168 68 166 62 Q 165 58 166 55 Z" fill="url(#fg2)"/>
+          <g stroke="#ff6b35" stroke-width="1.2" fill="none" opacity="0.9">
+            <path d="M 86 48 Q 60 28 20 8"/><path d="M 114 48 Q 140 28 180 8"/>
+          </g>
+          <line x1="90" y1="52" x2="84" y2="46" stroke="#c23000" stroke-width="2.5"/>
+          <line x1="110" y1="52" x2="116" y2="46" stroke="#c23000" stroke-width="2.5"/>
+          <circle cx="83" cy="44" r="4.5" fill="url(#fg3)"/>
+          <circle cx="117" cy="44" r="4.5" fill="url(#fg3)"/>
+          <path d="M 96 44 L 100 28 L 104 44" fill="#c23000"/>
+        </svg>
+      </span>
+      <div>
+        <div class="footer-name">DayDayUP 超级个人助理</div>
+        <div class="footer-sub">DayDayUP Super Personal Assistant · v1.0</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-version">本地优先 · 隐私保护 · 开源免费</div>
+      <div class="footer-slogan">你的数据，只属于你 ✦</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

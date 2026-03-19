@@ -1,8 +1,8 @@
-# 超级个人AI助理 — 项目知识库
+# DayDayUP 超级个人助理 — 项目知识库
 
 ## 项目概述
 
-本地优先的超级个人AI助理，支持多领域智能管理，TypeScript 主后端 + C++ 备用后端，Web UI + CLI 双入口。
+本地优先的 DayDayUP 超级个人助理，支持多领域智能管理，TypeScript 主后端 + C++ 备用后端，Web UI + CLI 双入口。
 
 ---
 
