@@ -185,9 +185,9 @@ LINE_H    = 30
 NAV_ITEMS = [
     ("对话",),("任务",),("财务",),("健康",),
     ("知识库",),("系统",),("简报",),("洞察",),
-    ("进化",),("审计",),("科研",),
+    ("进化",),("审计",),("科研",),("知识",),("儿童",),
 ]
-NAV_ICONS = ["💬","✅","💰","🏥","📚","⚙️","📋","🔗","📈","🔍","🔬"]
+NAV_ICONS = ["💬","✅","💰","🏥","📚","⚙️","📋","🔗","📈","🔍","🔬","📖","👶"]
 
 def draw_sidebar(draw, active_idx=0):
     draw.rectangle([0, 0, SIDEBAR_W, H], fill=BG_SIDE)
@@ -299,7 +299,7 @@ def scene_overview():
         ("💰","财富规划","收支记录 · 异常检测",   AMBER),
         ("🏥","健康规划","数据追踪 · AI建议",      GREEN),
         ("👶","儿童教育","适龄规划 · 进度评估",    CYAN),
-        ("📚","学业辅导","分步解题 · 薄弱识别",    BLUE),
+        ("📚","知识导师","知识图谱·苏格拉底引导", BLUE),
         ("🔬","科研助手","论文搜索 · 图表生成", BLUE),
         ("💼","专业工作","文档分析 · 报告生成",    ACCENT2),
     ]
@@ -681,6 +681,168 @@ def scene_research():
         save_frame(img)
 
 
+def scene_tutor():
+    """知识导师面板 5秒"""
+    total = frames_for(5)
+    steps = [
+        ("📌 题目", "已知 f(x) = x² + 2x - 3，求 f(x) 的零点", ACCENT),
+        ("💡 引导", "你能想到什么方法来找到让 f(x)=0 的 x 值？", BLUE),
+        ("🔍 分析", "尝试因式分解：f(x) = (x+3)(x-1)，令每个因子为零", CYAN),
+        ("✅ 结论", "零点为 x = -3 和 x = 1，验证：f(-3)=0 ✓  f(1)=0 ✓", GREEN),
+    ]
+    weak_points = [
+        ("二次方程", 72, AMBER),
+        ("因式分解", 58, ACCENT),
+        ("函数图像", 85, GREEN),
+        ("导数应用", 45, ACCENT),
+    ]
+    for f in range(total):
+        t = f / total
+        img, draw = base_frame(11)  # 知识 = 第11项（0-indexed）
+        draw_panel_header(draw, "📖 知识导师", "· OpenMagic 知识图谱 · 苏格拉底式引导")
+        slide_t = ease_out(min(t * 5, 1))
+        offset_x = int((1 - slide_t) * 80)
+        PX = SIDEBAR_W + 28 + offset_x
+        PW = W - SIDEBAR_W - 56
+        LEFT_W = int(PW * 0.62)
+        # 解题引导区
+        rr(draw, PX, 80, LEFT_W, 36, r=8, fill=BG_CARD, outline=BORDER, lw=1)
+        txt(draw, "请输入题目或知识点…", PX + 16, 98, size=16, color=TEXT_DIM, anchor="lm")
+        rr(draw, PX + LEFT_W - 54, 80, 50, 36, r=8, fill=ACCENT)
+        txt(draw, "提问", PX + LEFT_W - 29, 98, size=15, color=WHITE, anchor="mm")
+        txt(draw, "解题引导", PX, 130, size=15, color=TEXT_DIM)
+        for i, (label, content, col) in enumerate(steps):
+            step_t = ease_out(max(0, t * 6 - i * 0.8))
+            if step_t <= 0:
+                continue
+            sy = 158 + i * 96 + int((1 - step_t) * 40)
+            if sy + 80 > H - 20:
+                break
+            rr(draw, PX, sy, LEFT_W, 80, r=10,
+               fill=blend(BG_CARD, col, 0.08), outline=blend(BORDER, col, 0.4), lw=1)
+            draw.rectangle([PX, sy + 8, PX + 5, sy + 72], fill=col)
+            txt(draw, label, PX + 18, sy + 20, size=15, color=col)
+            # 打字机效果（最后一步）
+            if i == len(steps) - 1 and t < 0.9:
+                chars = max(1, int(len(content) * min(step_t * 2, 1)))
+                display = content[:chars]
+            else:
+                display = content
+            txt(draw, display, PX + 18, sy + 48, size=15, color=TEXT)
+        # 右侧：薄弱点分析
+        RX = PX + LEFT_W + 24
+        RW = PW - LEFT_W - 24
+        rr(draw, RX, 80, RW, 30, r=0, fill=BG)
+        txt(draw, "薄弱点分析", RX, 84, size=16, color=TEXT_DIM)
+        for i, (topic, score, col) in enumerate(weak_points):
+            wt = ease_out(max(0, t * 5 - i * 0.5))
+            if wt <= 0:
+                continue
+            wy = 118 + i * 72
+            rr(draw, RX, wy, RW, 58, r=8, fill=BG_CARD, outline=BORDER, lw=1)
+            txt(draw, topic, RX + 14, wy + 16, size=15, color=TEXT)
+            bar_w = int((RW - 28) * (score / 100) * wt)
+            rr(draw, RX + 14, wy + 36, RW - 28, 12, r=6, fill=blend(BG_CARD2, BORDER, 0.5))
+            rr(draw, RX + 14, wy + 36, max(bar_w, 4), 12, r=6, fill=col)
+            txt(draw, f"{score}%", RX + RW - 14, wy + 16, size=14, color=col, anchor="rm")
+        # 学习计划提示
+        if t > 0.6:
+            plan_t = ease_out((t - 0.6) / 0.4)
+            plan_y = 118 + len(weak_points) * 72 + 12
+            rr(draw, RX, plan_y, RW, 72, r=8,
+               fill=blend(BG_CARD, BLUE, 0.1 * plan_t),
+               outline=blend(BORDER, BLUE, 0.4 * plan_t), lw=1)
+            txt(draw, "📅 个性化学习计划", RX + 14, plan_y + 18, size=15, color=BLUE)
+            txt(draw, "今日重点：因式分解 · 间隔重复复习", RX + 14, plan_y + 44, size=14, color=TEXT2)
+        save_frame(img)
+
+
+def scene_child():
+    """儿童教育面板 5秒"""
+    total = frames_for(5)
+    # Gardner 8维度多元智能
+    intelligences = [
+        ("语言", 78, BLUE),
+        ("逻辑", 65, CYAN),
+        ("空间", 82, PURPLE),
+        ("音乐", 55, AMBER),
+        ("运动", 70, GREEN),
+        ("自然", 88, GREEN),
+        ("人际", 60, ACCENT),
+        ("内省", 72, ACCENT2),
+    ]
+    milestones = [
+        ("✅ 认识 100 个汉字", "已完成", GREEN),
+        ("✅ 能数到 100", "已完成", GREEN),
+        ("🔄 学会系鞋带", "进行中", AMBER),
+        ("⏳ 独立阅读绘本", "待开始", TEXT_DIM),
+    ]
+    for f in range(total):
+        t = f / total
+        img, draw = base_frame(12)  # 儿童 = 第12项（0-indexed）
+        draw_panel_header(draw, "👶 儿童教育", "· Gardner 多元智能 · 发展里程碑")
+        slide_t = ease_out(min(t * 5, 1))
+        offset_x = int((1 - slide_t) * 80)
+        PX = SIDEBAR_W + 28 + offset_x
+        PW = W - SIDEBAR_W - 56
+        LEFT_W = int(PW * 0.55)
+        # 多元智能雷达图（简化为条形图）
+        txt(draw, "多元智能评估（Gardner 8维度）", PX, 84, size=16, color=TEXT_DIM)
+        bar_area_h = 320
+        bh = (bar_area_h - len(intelligences) * 4) // len(intelligences)
+        for i, (name, score, col) in enumerate(intelligences):
+            it = ease_out(max(0, t * 6 - i * 0.4))
+            if it <= 0:
+                continue
+            iy = 112 + i * (bh + 4)
+            txt(draw, name, PX, iy + bh // 2, size=14, color=TEXT2, anchor="lm")
+            bar_x = PX + 60
+            bar_w_total = LEFT_W - 100
+            rr(draw, bar_x, iy + 4, bar_w_total, bh - 8, r=4,
+               fill=blend(BG_CARD2, BORDER, 0.5))
+            filled_w = int(bar_w_total * (score / 100) * it)
+            rr(draw, bar_x, iy + 4, max(filled_w, 4), bh - 8, r=4, fill=col)
+            txt(draw, f"{score}", bar_x + bar_w_total + 8, iy + bh // 2,
+                size=13, color=col, anchor="lm")
+        # AI 教育建议
+        if t > 0.5:
+            adv_t = ease_out((t - 0.5) / 0.5)
+            adv_y = 112 + len(intelligences) * (bh + 4) + 12
+            rr(draw, PX, adv_y, LEFT_W, 72, r=8,
+               fill=blend(BG_CARD, GREEN, 0.08 * adv_t),
+               outline=blend(BORDER, GREEN, 0.4 * adv_t), lw=1)
+            txt(draw, "🤖 AI 教育建议", PX + 14, adv_y + 18, size=15, color=GREEN)
+            txt(draw, "自然智能突出，建议增加户外探索活动", PX + 14, adv_y + 44, size=14, color=TEXT2)
+        # 右侧：发展里程碑
+        RX = PX + LEFT_W + 24
+        RW = PW - LEFT_W - 24
+        txt(draw, "发展里程碑", RX, 84, size=16, color=TEXT_DIM)
+        for i, (milestone, status, col) in enumerate(milestones):
+            mt = ease_out(max(0, t * 5 - i * 0.6))
+            if mt <= 0:
+                continue
+            my = 112 + i * 80
+            rr(draw, RX, my, RW, 64, r=8,
+               fill=blend(BG_CARD, col, 0.07 * mt),
+               outline=blend(BORDER, col, 0.35 * mt), lw=1)
+            txt(draw, milestone, RX + 14, my + 20, size=15, color=TEXT)
+            rr(draw, RX + 14, my + 38, 72, 18, r=9,
+               fill=blend(BG_CARD2, col, 0.3 * mt), outline=col, lw=1)
+            txt(draw, status, RX + 50, my + 47, size=13, color=col, anchor="mm")
+        # 活动推荐
+        if t > 0.65:
+            act_t = ease_out((t - 0.65) / 0.35)
+            act_y = 112 + len(milestones) * 80 + 12
+            rr(draw, RX, act_y, RW, 88, r=8,
+               fill=blend(BG_CARD, CYAN, 0.08 * act_t),
+               outline=blend(BORDER, CYAN, 0.4 * act_t), lw=1)
+            txt(draw, "🎯 本周推荐活动", RX + 14, act_y + 18, size=15, color=CYAN)
+            activities = ["🌿 自然观察日记", "🎨 创意绘画", "📖 亲子阅读"]
+            for ai, act in enumerate(activities):
+                txt(draw, act, RX + 14, act_y + 40 + ai * 18, size=13, color=TEXT2)
+        save_frame(img)
+
+
 def scene_arch():
     """系统架构 6秒"""
     total = frames_for(6)
@@ -778,6 +940,8 @@ def main():
         ("对话演示 (12s)",  scene_chat),
         ("功能展示 (10s)",  scene_features),
         ("科研助手 (5s)",   scene_research),
+        ("知识导师 (5s)",   scene_tutor),
+        ("儿童教育 (5s)",   scene_child),
         ("系统架构 (6s)",   scene_arch),
         ("片尾 (4s)",       scene_outro),
     ]

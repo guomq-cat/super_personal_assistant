@@ -236,6 +236,7 @@ body::before {
   background: rgba(1,4,9,0.8);
   backdrop-filter: blur(10px);
   position: relative;
+  z-index: 10;
 }
 .panel-header::after {
   content: '';

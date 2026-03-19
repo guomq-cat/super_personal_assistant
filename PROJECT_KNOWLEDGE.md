@@ -154,7 +154,7 @@ cpp/              # C++ 后端 (include/ + src/ + CMakeLists.txt)
 
 ---
 
-## Web UI 面板（10个）
+## Web UI 面板（13个）
 
 | 面板 | 功能 |
 |---|---|
@@ -168,6 +168,9 @@ cpp/              # C++ 后端 (include/ + src/ + CMakeLists.txt)
 | 洞察 | 跨领域关联分析 + 月度报告 |
 | 进化 | 满意度趋势 + 各领域评分 + 本月亮点 |
 | 审计 | 审计日志查看（按类型筛选），统计摘要，导出 JSON/CSV |
+| 科研 | 论文搜索（Semantic Scholar + arXiv），PaperBanana 图表生成，AgentSkills |
+| 知识 | 知识导师解题引导，薄弱点分析，个性化学习计划 |
+| 儿童 | 儿童档案管理，多元智能评估（8维度），发展里程碑，活动推荐，AI 教育建议 |
 
 **UI 风格：** ChatGPT 风格（白底、绿色 accent `#10a37f`）+ shadcn 风格数据卡片
 

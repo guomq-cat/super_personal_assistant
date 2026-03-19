@@ -220,19 +220,19 @@ def generate():
     ww = CW * 0.55 - pad
     draw_top_border_rect(c, wx, card_y, ww, card_h, ACCENT_GREEN)
     text(c, "🌐  Web UI", wx + ww/2, card_y + card_h - 7*mm, size=10, color=TEXT_WHITE, align="center")
-    text(c, "ChatGPT 风格  ·  11 个功能面板", wx + ww/2, card_y + card_h - 13*mm,
+    text(c, "ChatGPT 风格  ·  13 个功能面板", wx + ww/2, card_y + card_h - 13*mm,
          size=7.5, color=TEXT_GRAY, align="center")
     panels = ["💬对话", "✅任务", "💰财务", "🏥健康", "📚知识库", "⚙️系统",
-              "📋简报", "🔗洞察", "📈进化", "🔍审计", "🔬科研"]
-    pw = (ww - 2*pad) / 6
-    for idx, p in enumerate(panels[:6]):
+              "📋简报", "🔗洞察", "📈进化", "🔍审计", "🔬科研", "📖知识", "👶儿童"]
+    pw = (ww - 2*pad) / 7
+    for idx, p in enumerate(panels[:7]):
         px = wx + pad + idx * pw
         draw_rounded_rect(c, px, card_y + pad, pw - 1.5*mm, (card_h - 2*pad)*0.42,
                           r=3, fill_color=colors.HexColor("#1a2332"),
                           stroke_color=colors.HexColor("#2d3748"), stroke_width=0.4)
         text(c, p, px + pw/2 - 0.75*mm, card_y + pad + (card_h - 2*pad)*0.42/2 - 2,
              size=6.5, color=TEXT_LIGHT, align="center")
-    for idx, p in enumerate(panels[6:]):
+    for idx, p in enumerate(panels[7:]):
         px = wx + pad + idx * pw
         draw_rounded_rect(c, px, card_y + pad + (card_h - 2*pad)*0.42 + 1.5*mm,
                           pw - 1.5*mm, (card_h - 2*pad)*0.42,
@@ -267,11 +267,11 @@ def generate():
     for i, (title, sub, desc, col) in enumerate(safety_cards):
         sx = CARD_LEFT + pad2 + i * (sw + pad2)
         draw_top_border_rect(c, sx, card_y2, sw, card_h2, col)
-        text(c, title, sx + sw/2, card_y2 + card_h2 - 6*mm, size=8, color=TEXT_WHITE, align="center")
-        text(c, sub, sx + sw/2, card_y2 + card_h2 - 11*mm, size=6.5, color=col, align="center")
+        text(c, title, sx + sw/2, card_y2 + card_h2 - 6*mm, size=9.5, color=TEXT_WHITE, align="center")
+        text(c, sub, sx + sw/2, card_y2 + card_h2 - 11*mm, size=8, color=col, align="center")
         for j, line in enumerate(desc.split("\n")):
             text(c, "· " + line, sx + 3*mm, card_y2 + card_h2 - 17*mm - j*5*mm,
-                 size=6.5, color=TEXT_GRAY)
+                 size=8, color=TEXT_GRAY)
 
     # ── 第3层：路由层 ─────────────────────────────────────────────────
     y3 = L[3]; h3 = L[2] - L[3]
@@ -283,7 +283,7 @@ def generate():
     text(c, "🔀  Domain_Router  —  领域路由器", CARD_LEFT + pad3 + (CW - 2*pad3)/2,
          card_y3 + card_h3 - 6*mm, size=9, color=TEXT_WHITE, align="center")
 
-    domains = ["⏰ 时间管理", "💰 财富规划", "🏥 健康规划", "👶 儿童教育", "📚 学业辅导", "🔬 科研助手", "💼 专业工作"]
+    domains = ["⏰ 时间管理", "💰 财富规划", "🏥 健康规划", "👶 儿童教育", "📚 知识导师", "🔬 科研助手", "💼 专业工作"]
     dw = (CW - 4*pad3) / 7
     for i, d in enumerate(domains):
         dx = CARD_LEFT + 2*pad3 + i * dw
@@ -291,10 +291,10 @@ def generate():
                           r=4, fill_color=colors.HexColor("#1e2a1a"),
                           stroke_color=ACCENT_ORANGE, stroke_width=0.5)
         text(c, d, dx + (dw - 1.5*mm)/2, card_y3 + pad3 + (card_h3 - 3*pad3 - 6*mm)/2 - 2,
-             size=6.5, color=TEXT_LIGHT, align="center")
+             size=8, color=TEXT_LIGHT, align="center")
 
     text(c, "三层路由策略：关键词匹配  →  语义分析  →  上下文推断  |  支持多领域消息识别与标注",
-         CARD_LEFT + pad3 + (CW - 2*pad3)/2, card_y3 + 2*mm, size=6.5, color=TEXT_GRAY, align="center")
+         CARD_LEFT + pad3 + (CW - 2*pad3)/2, card_y3 + 2*mm, size=8, color=TEXT_GRAY, align="center")
 
     # ── 第4层：推理层 ─────────────────────────────────────────────────
     y4 = L[4]; h4 = L[3] - L[4]
@@ -328,11 +328,11 @@ def generate():
             text(c, line, ix + iw/2, card_y4 + card_h4 - 6*mm - li*5*mm,
                  size=7.5, color=TEXT_WHITE, align="center")
         text(c, sub, ix + iw/2, card_y4 + card_h4 - 6*mm - len(lines)*5*mm - 1*mm,
-             size=6, color=col, align="center")
+             size=7.5, color=col, align="center")
         for j, item in enumerate(items):
             text(c, "▸ " + item, ix + 2.5*mm,
                  card_y4 + card_h4 - 6*mm - len(lines)*5*mm - 7*mm - j*4.5*mm,
-                 size=6, color=TEXT_GRAY)
+                 size=7.5, color=TEXT_GRAY)
 
 
     # ── 第5层：业务层 ─────────────────────────────────────────────────
@@ -355,12 +355,12 @@ def generate():
         bx = CARD_LEFT + pad5 + i * bw
         draw_top_border_rect(c, bx, card_y5, bw - 1.5*mm, card_h5, col)
         text(c, title, bx + (bw - 1.5*mm)/2, card_y5 + card_h5 - 5.5*mm,
-             size=6.5, color=TEXT_WHITE, align="center")
+             size=8, color=TEXT_WHITE, align="center")
         text(c, sub, bx + (bw - 1.5*mm)/2, card_y5 + card_h5 - 10*mm,
-             size=5.5, color=col, align="center")
+             size=7, color=col, align="center")
         for j, item in enumerate(items):
             text(c, "· " + item, bx + 1.5*mm,
-                 card_y5 + card_h5 - 15*mm - j*4*mm, size=5.5, color=TEXT_GRAY)
+                 card_y5 + card_h5 - 15*mm - j*4*mm, size=7, color=TEXT_GRAY)
 
     # ── 第6层：数据层 ─────────────────────────────────────────────────
     y6 = L[6]; h6 = L[5] - L[6]
@@ -381,10 +381,10 @@ def generate():
         dw = w_r * (CW - 2*pad6) - pad6
         draw_top_border_rect(c, dx, card_y6, dw, card_h6, col)
         text(c, title, dx + dw/2, card_y6 + card_h6 - 5.5*mm, size=8, color=TEXT_WHITE, align="center")
-        text(c, sub, dx + dw/2, card_y6 + card_h6 - 10.5*mm, size=6.5, color=col, align="center")
+        text(c, sub, dx + dw/2, card_y6 + card_h6 - 10.5*mm, size=8, color=col, align="center")
         for j, item in enumerate(items):
             text(c, item, dx + dw/2, card_y6 + card_h6 - 16*mm - j*4.5*mm,
-                 size=6.5, color=TEXT_GRAY, align="center")
+                 size=8, color=TEXT_GRAY, align="center")
 
     # ── 层间连接箭头 ──────────────────────────────────────────────────
     mid_x = CARD_LEFT + CW / 2
@@ -394,7 +394,7 @@ def generate():
         arrow(c, mid_x, ay + 1*mm, mid_x, ay - 1*mm, color=arrow_color, width=1.5)
 
     # HTTP API 标签
-    text(c, "HTTP REST API", mid_x + 3*mm, L[1] - 1*mm, size=6, color=ACCENT_GREEN)
+    text(c, "HTTP REST API", mid_x + 3*mm, L[1] - 1*mm, size=8, color=ACCENT_GREEN)
 
     # ── 图例 ──────────────────────────────────────────────────────────
     legend_x = W - 52*mm
@@ -416,7 +416,7 @@ def generate():
         ly = legend_y + (len(legend_items) - 1 - i) * 5*mm + 2*mm
         c.setFillColor(col)
         c.roundRect(legend_x, ly, 8*mm, 3.5*mm, 1.5, fill=1, stroke=0)
-        text(c, label, legend_x + 10*mm, ly + 0.5*mm, size=6.5, color=TEXT_LIGHT)
+        text(c, label, legend_x + 10*mm, ly + 0.5*mm, size=8, color=TEXT_LIGHT)
 
     # ── 底部信息栏 ────────────────────────────────────────────────────
     c.setStrokeColor(colors.HexColor("#21262d"))
@@ -425,7 +425,7 @@ def generate():
     text(c, "DayDayUP 超级个人助理  ·  本地优先 · 隐私保护 · 开源免费", W/2, 5*mm,
          size=7, color=TEXT_GRAY, align="center")
     text(c, "TypeScript (Node.js) + C++ 双后端  ·  Ollama / DeepSeek / Claude / Qwen  ·  148 测试用例",
-         W/2, 1.5*mm, size=6, color=colors.HexColor("#484f58"), align="center")
+         W/2, 1.5*mm, size=7.5, color=colors.HexColor("#484f58"), align="center")
 
     c.save()
     print(f"✅ 架构图已生成: {OUTPUT}")
