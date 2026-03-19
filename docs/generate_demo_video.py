@@ -12,7 +12,7 @@ import os, math, subprocess, shutil
 W, H = 1920, 1080
 FPS  = 30
 OUT_DIR   = "/tmp/ddp_frames"
-OUT_VIDEO = "docs/演示视频.mp4"
+OUT_VIDEO = "docs/demo-video.mp4"
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # ── 颜色 ──────────────────────────────────────────────────────────────
@@ -300,7 +300,7 @@ def scene_overview():
         ("🏥","健康规划","数据追踪 · AI建议",      GREEN),
         ("👶","儿童教育","适龄规划 · 进度评估",    CYAN),
         ("📚","学业辅导","分步解题 · 薄弱识别",    BLUE),
-        ("🤝","社交辅助","场景分析 · 文本生成",    PURPLE),
+        ("🔬","科研助手","论文搜索 · 图表生成", BLUE),
         ("💼","专业工作","文档分析 · 报告生成",    ACCENT2),
     ]
     card_w, card_h = 230, 148

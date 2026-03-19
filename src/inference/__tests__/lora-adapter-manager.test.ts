@@ -13,7 +13,7 @@ import type { AdapterInfo } from '../../types/model.js';
 
 const ALL_DOMAINS: DomainType[] = [
   'time_management', 'wealth_planning', 'health_planning',
-  'child_education', 'academic_tutoring', 'social_assistant', 'professional_work',
+  'child_education', 'academic_tutoring', 'research_assistant', 'professional_work',
 ];
 
 function makeAdapters(modelId: string, domains: DomainType[] = ALL_DOMAINS): AdapterInfo[] {

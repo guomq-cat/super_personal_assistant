@@ -72,15 +72,15 @@ cpp/              # C++ 后端 (include/ + src/ + CMakeLists.txt)
 
 ## 7 个领域助手
 
-| 领域 key | 名称 |
-|---|---|
-| `time_management` | 时间管理 |
-| `wealth_planning` | 财富规划 |
-| `health_planning` | 健康规划 |
-| `child_education` | 儿童教育 |
-| `academic_tutoring` | 学业辅导 |
-| `social_assistant` | 社交辅助 |
-| `professional_work` | 专业工作 |
+| 领域 key | 名称 | 说明 |
+|---|---|---|
+| `time_management` | 时间管理 | 任务优先级、日程规划 |
+| `wealth_planning` | 财富规划 | 收支分析、预算管理 |
+| `health_planning` | 健康规划 | 健康数据追踪、运动饮食建议 |
+| `child_education` | 儿童教育 | 多元智能理论、发展里程碑、正向教育 |
+| `academic_tutoring` | 知识导师 | OpenMagic 风格知识图谱辅导、苏格拉底式引导 |
+| `research_assistant` | 科研助手 | 论文搜索、文献分析、PaperBanana 图表生成 |
+| `professional_work` | 专业工作 | 工作文档、项目管理、编程辅助 |
 
 ---
 
@@ -180,6 +180,9 @@ cpp/              # C++ 后端 (include/ + src/ + CMakeLists.txt)
 - **DeepSeek `<think>` 块**：前端 `renderContent()` 自动解析并折叠显示
 - **数据加密**：`LocalDataStoreImpl` 使用 AES-256-GCM
 - **LoRA 适配器**：启动时为所有模型 × 所有领域注册适配器
+- **知识库对话**：对话输入框可选择知识库，发送消息时携带 `knowledgeBaseId`，RAG 引擎自动检索该知识库内容并注入上下文
+- **多元智能教育**：`ChildEducationManagerImpl` 基于 Gardner 多元智能理论，支持8维度评估、发展里程碑追踪、正向教育建议
+- **知识导师**：`academic_tutoring` 领域融合 OpenMagic 知识图谱辅导理念，苏格拉底式引导、费曼技巧、间隔重复
 - **C++ 后端**：`cpp/build/ai_assistant`，与 TS 后端 JSON 接口兼容，`cpp/build.sh` 构建
 - **财务异常检测**：`detectAnomalies` 基于 3 个月历史数据，统计均值+标准差，标记 2σ/3σ/4σ 异常
 - **健康报告**：`generateHealthReport` 返回 `{summary: string, trends: object, startDate, endDate}`

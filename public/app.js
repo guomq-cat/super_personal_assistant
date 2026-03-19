@@ -11,7 +11,7 @@ const DOMAIN_LABELS = {
   health_planning:   '🏥 健康规划',
   child_education:   '👶 儿童教育',
   academic_tutoring: '📚 学业辅导',
-  social_assistant:  '🤝 社交辅助',
+  research_assistant:  '🔬 科研助手',
   professional_work: '💼 专业工作',
 };
 
@@ -49,6 +49,8 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
     if (btn.dataset.panel === 'knowledge') loadKBList();
     if (btn.dataset.panel === 'audit')     loadAuditLogs();
     if (btn.dataset.panel === 'research')  loadResearchPanel();
+    if (btn.dataset.panel === 'tutor')     loadTutorPanel();
+    if (btn.dataset.panel === 'child')     loadChildPanel();
   });
 });
 
@@ -224,20 +226,143 @@ function showTyping() {
 }
 function hideTyping() { document.getElementById('typing')?.remove(); }
 
+// ===== Multimodal state =====
+let pendingChatImage = null;   // { file, dataUrl }
+let pendingChatAudio = null;   // { blob, url }
+let mediaRecorder = null;
+let audioChunks = [];
+
+function updateMultimodalPreview() {
+  const preview = document.getElementById('multimodal-preview');
+  preview.innerHTML = '';
+  if (pendingChatImage) {
+    const item = document.createElement('div');
+    item.className = 'preview-item';
+    item.innerHTML = `<img src="${pendingChatImage.dataUrl}" alt="图片预览">
+      <button class="remove-preview" title="移除">✕</button>`;
+    item.querySelector('.remove-preview').addEventListener('click', () => {
+      pendingChatImage = null;
+      updateMultimodalPreview();
+    });
+    preview.appendChild(item);
+  }
+  if (pendingChatAudio) {
+    const item = document.createElement('div');
+    item.className = 'preview-item';
+    item.innerHTML = `<span>🎤 语音 ${(pendingChatAudio.blob.size/1024).toFixed(1)}KB</span>
+      <button class="remove-preview" title="移除">✕</button>`;
+    item.querySelector('.remove-preview').addEventListener('click', () => {
+      pendingChatAudio = null;
+      updateMultimodalPreview();
+    });
+    preview.appendChild(item);
+  }
+  preview.style.display = (pendingChatImage || pendingChatAudio) ? 'flex' : 'none';
+}
+
+// Image upload
+document.getElementById('chat-img-input').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => resolve(ev.target.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+  pendingChatImage = { file, dataUrl };
+  pendingChatAudio = null;
+  updateMultimodalPreview();
+  e.target.value = '';
+});
+
+// Voice recording
+document.getElementById('btn-voice-record').addEventListener('click', async () => {
+  const btn = document.getElementById('btn-voice-record');
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    // Stop recording
+    mediaRecorder.stop();
+    btn.classList.remove('recording');
+    btn.title = '语音输入';
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(audioChunks, { type: 'audio/webm' });
+      pendingChatAudio = { blob };
+      pendingChatImage = null;
+      stream.getTracks().forEach(t => t.stop());
+      updateMultimodalPreview();
+    };
+    mediaRecorder.start();
+    btn.classList.add('recording');
+    btn.title = '点击停止录音';
+  } catch (err) {
+    alert('无法访问麦克风：' + err.message);
+  }
+});
+
 async function sendMessage() {
   const text = msgInput.value.trim();
-  if (!text || !currentSessionId) return;
+  const hasMedia = pendingChatImage || pendingChatAudio;
+  if (!text && !hasMedia) return;
+  if (!currentSessionId) return;
+
+  // 获取选中的知识库 ID
+  const kbSelect = document.getElementById('chat-kb-select');
+  const selectedKbId = kbSelect ? kbSelect.value : '';
+
+  const displayText = text || (pendingChatImage ? '[图片]' : '[语音]');
   msgInput.value = '';
   msgInput.style.height = 'auto';
   btnSend.disabled = true;
 
-  addMessage('user', text);
+  // Show user message with preview
+  if (pendingChatImage) {
+    addMessageWithImage('user', text, pendingChatImage.dataUrl);
+  } else if (pendingChatAudio) {
+    addMessageWithAudio('user', text);
+  } else {
+    addMessage('user', text);
+  }
+
+  const imgSnapshot = pendingChatImage;
+  const audioSnapshot = pendingChatAudio;
+  pendingChatImage = null;
+  pendingChatAudio = null;
+  updateMultimodalPreview();
+
   showTyping();
 
   try {
-    const res = await api(`/api/sessions/${currentSessionId}/messages`, {
-      method: 'POST', body: { text },
-    });
+    let res;
+    if (imgSnapshot || audioSnapshot) {
+      // Multimodal: use FormData
+      const formData = new FormData();
+      if (text) formData.append('text', text);
+      if (selectedKbId) formData.append('knowledgeBaseId', selectedKbId);
+      if (imgSnapshot) formData.append('files', imgSnapshot.file);
+      if (audioSnapshot) formData.append('files', new File([audioSnapshot.blob], 'voice.webm', { type: 'audio/webm' }));
+      const r = await fetch(`/api/sessions/${currentSessionId}/messages/multimodal`, {
+        method: 'POST', body: formData,
+      });
+      res = await r.json();
+      // Show transcription if audio
+      if (res.transcribedText && audioSnapshot) {
+        const transcriptEl = document.createElement('div');
+        transcriptEl.style.cssText = 'font-size:11px;color:var(--text-dim);padding:2px 24px 4px;';
+        transcriptEl.textContent = `🎤 转录：${res.transcribedText}`;
+        messagesEl.appendChild(transcriptEl);
+      }
+    } else {
+      res = await api(`/api/sessions/${currentSessionId}/messages`, {
+        method: 'POST', body: { text, knowledgeBaseId: selectedKbId || undefined },
+      });
+    }
     hideTyping();
     if (res.error) {
       addMessage('assistant', `错误：${res.error}`);
@@ -255,6 +380,28 @@ async function sendMessage() {
   }
   btnSend.disabled = false;
   loadSessions();
+}
+
+function addMessageWithImage(role, text, dataUrl) {
+  const wrap = document.createElement('div');
+  wrap.className = `message ${role}`;
+  const inner = document.createElement('div');
+  inner.innerHTML = `<img src="${dataUrl}" class="msg-image" alt="上传图片">` +
+    (text ? `<div>${escapeHtml(text)}</div>` : '');
+  wrap.appendChild(inner);
+  messagesEl.appendChild(wrap);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function addMessageWithAudio(role, text) {
+  const wrap = document.createElement('div');
+  wrap.className = `message ${role}`;
+  const inner = document.createElement('div');
+  inner.innerHTML = `<div class="audio-badge">🎤 语音消息</div>` +
+    (text ? `<div>${escapeHtml(text)}</div>` : '');
+  wrap.appendChild(inner);
+  messagesEl.appendChild(wrap);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
 btnSend.addEventListener('click', sendMessage);
@@ -470,6 +617,7 @@ async function loadKBList() {
   const list = document.getElementById('kb-list');
   if (!bases?.length) {
     list.innerHTML = '<div class="card" style="color:var(--text-dim);font-size:13px">暂无知识库，点击「新建知识库」创建</div>';
+    syncChatKBSelect([]);
     return;
   }
   list.innerHTML = bases.map(kb => `
@@ -498,6 +646,8 @@ async function loadKBList() {
       loadKBList();
     });
   });
+  // 同步聊天面板的知识库选择器
+  syncChatKBSelect(bases);
 }
 
 function openKB(kbId, kbName) {
@@ -551,6 +701,29 @@ document.getElementById('btn-create-kb').addEventListener('click', async () => {
 });
 
 document.getElementById('btn-kb-close').addEventListener('click', closeKB);
+
+// ===== 同步聊天面板知识库选择器 =====
+function syncChatKBSelect(bases) {
+  const sel = document.getElementById('chat-kb-select');
+  if (!sel) return;
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">不使用知识库</option>' +
+    (bases || []).map(kb => `<option value="${kb.id}">${escapeHtml(kb.name)}（${kb.itemCount}条）</option>`).join('');
+  if (prev) sel.value = prev;
+  updateKBHint();
+}
+
+function updateKBHint() {
+  const sel = document.getElementById('chat-kb-select');
+  const hint = document.getElementById('chat-kb-hint');
+  if (!sel || !hint) return;
+  hint.style.display = sel.value ? 'inline' : 'none';
+}
+
+document.getElementById('chat-kb-select')?.addEventListener('change', updateKBHint);
+
+// 初始化时加载知识库列表到聊天选择器
+api('/api/kb/bases').then(bases => syncChatKBSelect(bases || [])).catch(() => {});
 
 // ===== 文件读取 =====
 let pendingUploadFiles = []; // for PDF/image/audio direct upload
@@ -1053,7 +1226,7 @@ document.getElementById('btn-refresh-insights').addEventListener('click', loadIn
 // ===== Evolution Tracker =====
 const DOMAIN_LABELS_SHORT = {
   time_management: '时间', wealth_planning: '财务', health_planning: '健康',
-  child_education: '儿教', academic_tutoring: '学业', social_assistant: '社交', professional_work: '工作',
+  child_education: '儿教', academic_tutoring: '学业', research_assistant: '科研', professional_work: '工作',
 };
 
 async function loadEvolution() {
@@ -1513,4 +1686,300 @@ document.getElementById('btn-skill-run').addEventListener('click', async () => {
     resultEl.innerHTML = `<div class="card" style="color:var(--data-red);font-size:13px">❌ ${escapeHtml(e.message)}</div>`;
   }
   btn.disabled = false; btn.textContent = '执行';
+});
+
+
+// ===== 知识导师面板 =====
+function loadTutorPanel() {
+  // 面板加载时无需预加载数据，按需触发
+}
+
+document.getElementById('btn-tutor-solve')?.addEventListener('click', async () => {
+  const subject = document.getElementById('tutor-subject').value.trim() || '通用';
+  const problem = document.getElementById('tutor-problem').value.trim();
+  if (!problem) return;
+  const el = document.getElementById('tutor-solution');
+  el.innerHTML = '<div class="card" style="color:var(--text-dim);font-size:13px">引导生成中…</div>';
+  try {
+    const res = await api('/api/tutor/solve', { method: 'POST', body: { problem, subject } });
+    if (res.error) { el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(res.error)}</div>`; return; }
+    const steps = res.steps || [];
+    const hints = res.hints || [];
+    const questions = res.guidingQuestions || [];
+    el.innerHTML = `
+      <div class="card" style="padding:14px 16px">
+        <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:10px">📖 解题引导步骤</div>
+        ${steps.map(s => `
+          <div style="margin-bottom:10px;padding:8px 12px;background:var(--bg-secondary);border-radius:8px;border-left:3px solid var(--accent)">
+            <div style="font-size:12px;font-weight:600;color:var(--accent)">步骤 ${s.stepNumber}</div>
+            <div style="font-size:13px;margin:4px 0">${escapeHtml(s.description)}</div>
+            <div style="font-size:12px;color:var(--text-dim)">💡 ${escapeHtml(s.hint)}</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">🤔 ${escapeHtml(s.thinkingPrompt)}</div>
+          </div>`).join('')}
+        ${hints.length ? `<div style="margin-top:10px"><div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px">提示</div>
+          ${hints.map(h => `<div style="font-size:12px;color:var(--text-dim);margin-bottom:3px">▸ ${escapeHtml(h)}</div>`).join('')}</div>` : ''}
+        ${questions.length ? `<div style="margin-top:10px"><div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px">引导问题</div>
+          ${questions.map(q => `<div style="font-size:12px;color:var(--text-dim);margin-bottom:3px">❓ ${escapeHtml(q)}</div>`).join('')}</div>` : ''}
+      </div>`;
+  } catch (e) {
+    el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(e.message)}</div>`;
+  }
+});
+
+document.getElementById('btn-tutor-analyze')?.addEventListener('click', async () => {
+  const subject = document.getElementById('tutor-weak-subject').value.trim();
+  const raw = document.getElementById('tutor-weak-points').value.trim();
+  if (!subject || !raw) return;
+  const weakPoints = raw.split(',').map(s => s.trim()).filter(Boolean);
+  const el = document.getElementById('tutor-weak-result');
+  el.innerHTML = '<div class="card" style="color:var(--text-dim);font-size:13px">分析中…</div>';
+  try {
+    const res = await api('/api/tutor/weak-points', { method: 'POST', body: { subject, weakPoints } });
+    if (res.error) { el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(res.error)}</div>`; return; }
+    const analyses = Array.isArray(res) ? res : [res];
+    el.innerHTML = analyses.map(a => `
+      <div class="card" style="padding:12px 14px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">📊 ${escapeHtml(a.subject)} — 薄弱点分析</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          ${(a.priority || []).map((p, i) => `<span class="tag ${i===0?'tag-urgent':i===1?'tag-important':'tag-normal'}">${escapeHtml(p)}</span>`).join('')}
+        </div>
+        <div style="font-size:12px;color:var(--text-dim)">优先级排序：${(a.priority || []).join(' → ')}</div>
+      </div>`).join('');
+  } catch (e) {
+    el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(e.message)}</div>`;
+  }
+});
+
+document.getElementById('btn-tutor-plan')?.addEventListener('click', async () => {
+  const name = document.getElementById('tutor-plan-name').value.trim();
+  const grade = document.getElementById('tutor-plan-grade').value.trim();
+  const raw = document.getElementById('tutor-plan-subjects').value.trim();
+  if (!name || !raw) return;
+  const subjects = raw.split(',').map(s => s.trim()).filter(Boolean);
+  const el = document.getElementById('tutor-plan-result');
+  el.innerHTML = '<div class="card" style="color:var(--text-dim);font-size:13px">生成中…</div>';
+  try {
+    const res = await api('/api/tutor/plan', { method: 'POST', body: { name, grade, subjects } });
+    if (res.error) { el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(res.error)}</div>`; return; }
+    el.innerHTML = `
+      <div class="card" style="padding:14px 16px">
+        <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px">📅 ${escapeHtml(res.studentName || name)} 的学习计划（${escapeHtml(res.duration || '4周')}）</div>
+        <div style="margin-bottom:8px">${(res.goals || []).map(g => `<div style="font-size:12px;color:var(--text-secondary);margin-bottom:3px">✓ ${escapeHtml(g)}</div>`).join('')}</div>
+        <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px">每周安排</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          ${(res.weeklySchedule || []).map(w => `
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 8px;background:var(--bg-secondary);border-radius:6px">
+              <span style="color:var(--accent);font-weight:600;min-width:28px">${escapeHtml(w.day)}</span>
+              <span class="tag tag-blue">${escapeHtml(w.subject)}</span>
+              <span style="flex:1;color:var(--text-secondary)">${escapeHtml(w.topic)}</span>
+              <span style="color:var(--text-dim)">${w.duration}分钟</span>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  } catch (e) {
+    el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(e.message)}</div>`;
+  }
+});
+
+// ===== 儿童教育面板 =====
+let activeChildId = null;
+
+function loadChildPanel() {
+  loadChildList();
+}
+
+async function loadChildList() {
+  const el = document.getElementById('child-list');
+  try {
+    const children = await api('/api/child/list');
+    if (!children?.length) {
+      el.innerHTML = '<div class="card" style="color:var(--text-dim);font-size:13px">暂无儿童档案，填写上方信息添加</div>';
+      return;
+    }
+    el.innerHTML = children.map(c => `
+      <div class="card" style="display:flex;align-items:center;gap:10px;cursor:pointer${c.id===activeChildId?';border-color:var(--accent)':''}" data-childid="${c.id}">
+        <span style="font-size:20px">👶</span>
+        <div style="flex:1">
+          <div style="font-size:13.5px;font-weight:500">${escapeHtml(c.name)}</div>
+          <div style="font-size:12px;color:var(--text-dim)">${c.age}岁 · ${escapeHtml(c.educationStage||'')} · 兴趣：${(c.interests||[]).join('、')||'未填写'}</div>
+        </div>
+        <button class="btn-secondary btn-delete-child" data-childid="${c.id}" style="padding:3px 8px;font-size:11px;color:var(--data-red)">删除</button>
+      </div>`).join('');
+    el.querySelectorAll('.card[data-childid]').forEach(card => {
+      card.addEventListener('click', e => {
+        if (e.target.classList.contains('btn-delete-child')) return;
+        openChild(card.dataset.childid, card.querySelector('.value, div > div')?.textContent || '');
+      });
+    });
+    el.querySelectorAll('.btn-delete-child').forEach(btn => {
+      btn.addEventListener('click', async e => {
+        e.stopPropagation();
+        await api(`/api/child/${btn.dataset.childid}`, { method: 'DELETE' });
+        if (activeChildId === btn.dataset.childid) closeChild();
+        loadChildList();
+      });
+    });
+  } catch (e) {
+    el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function openChild(childId, name) {
+  activeChildId = childId;
+  document.getElementById('child-active-name').textContent = name;
+  document.getElementById('child-active-section').style.display = 'block';
+  document.getElementById('child-result').innerHTML = '';
+  loadChildList();
+}
+
+function closeChild() {
+  activeChildId = null;
+  document.getElementById('child-active-section').style.display = 'none';
+  document.getElementById('child-result').innerHTML = '';
+}
+
+document.getElementById('btn-child-add')?.addEventListener('click', async () => {
+  const name = document.getElementById('child-name').value.trim();
+  const age = parseInt(document.getElementById('child-age').value);
+  const interests = document.getElementById('child-interests').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const strengths = document.getElementById('child-strengths').value.split(',').map(s=>s.trim()).filter(Boolean);
+  if (!name || isNaN(age)) return;
+  const stage = age < 3 ? '婴幼儿' : age < 6 ? '学前' : age < 12 ? '小学' : age < 15 ? '初中' : '高中';
+  await api('/api/child', { method: 'POST', body: { name, age, interests, strengths, educationStage: stage } });
+  document.getElementById('child-name').value = '';
+  document.getElementById('child-age').value = '';
+  document.getElementById('child-interests').value = '';
+  document.getElementById('child-strengths').value = '';
+  loadChildList();
+});
+
+document.getElementById('btn-child-close')?.addEventListener('click', closeChild);
+
+document.getElementById('btn-child-plan')?.addEventListener('click', async () => {
+  if (!activeChildId) return;
+  const el = document.getElementById('child-result');
+  el.innerHTML = '<div class="card" style="color:var(--text-dim);font-size:13px">生成教育规划中…</div>';
+  try {
+    const plan = await api(`/api/child/${activeChildId}/plan`);
+    if (plan.error) { el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(plan.error)}</div>`; return; }
+    el.innerHTML = `
+      <div class="card" style="padding:14px 16px">
+        <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:10px">📋 教育规划 — ${escapeHtml(plan.stage||'')}</div>
+        <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px">发展目标</div>
+        ${(plan.developmentGoals||[]).map(g=>`
+          <div style="margin-bottom:8px;padding:8px 10px;background:var(--bg-secondary);border-radius:6px">
+            <div style="font-size:12px;font-weight:600;color:var(--accent)">${escapeHtml(g.domain)}</div>
+            <div style="font-size:12px;margin:3px 0">${escapeHtml(g.goal)}</div>
+            <div style="font-size:11px;color:var(--text-dim)">${(g.strategies||[]).map(s=>`▸ ${s}`).join(' · ')}</div>
+          </div>`).join('')}
+        <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin:10px 0 6px">正向教育建议</div>
+        ${(plan.parentingTips||[]).map(t=>`<div style="font-size:12px;color:var(--text-dim);margin-bottom:3px">💚 ${escapeHtml(t)}</div>`).join('')}
+        ${plan.redFlags?.length ? `<div style="margin-top:8px;padding:8px 10px;background:rgba(239,68,68,0.08);border-radius:6px;border-left:3px solid var(--data-red)">
+          ${plan.redFlags.map(f=>`<div style="font-size:12px;color:var(--data-red)">⚠️ ${escapeHtml(f)}</div>`).join('')}</div>` : ''}
+      </div>`;
+  } catch (e) {
+    el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(e.message)}</div>`;
+  }
+});
+
+document.getElementById('btn-child-milestones')?.addEventListener('click', async () => {
+  if (!activeChildId) return;
+  const el = document.getElementById('child-result');
+  el.innerHTML = '<div class="card" style="color:var(--text-dim);font-size:13px">加载里程碑…</div>';
+  try {
+    const milestones = await api(`/api/child/${activeChildId}/milestones`);
+    const STATUS_COLOR = { upcoming: 'var(--text-dim)', current: 'var(--accent)', achieved: 'var(--data-green)', concern: 'var(--data-red)' };
+    const STATUS_LABEL = { upcoming: '待达成', current: '进行中', achieved: '✅ 已达成', concern: '⚠️ 需关注' };
+    el.innerHTML = `<div class="card" style="padding:14px 16px">
+      <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:10px">🎯 发展里程碑</div>
+      ${(milestones||[]).map(m=>`
+        <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;padding:8px 10px;background:var(--bg-secondary);border-radius:6px">
+          <div style="flex:1">
+            <div style="font-size:12px;font-weight:600">${escapeHtml(m.milestone)}</div>
+            <div style="font-size:11px;color:var(--text-dim);margin-top:2px">${escapeHtml(m.description)}</div>
+            ${(m.activities||[]).length ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:3px">活动：${m.activities.join('、')}</div>` : ''}
+          </div>
+          <span style="font-size:11px;color:${STATUS_COLOR[m.status]||'var(--text-dim)'};white-space:nowrap">${STATUS_LABEL[m.status]||m.status}</span>
+        </div>`).join('')}
+    </div>`;
+  } catch (e) {
+    el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(e.message)}</div>`;
+  }
+});
+
+document.getElementById('btn-child-activities')?.addEventListener('click', async () => {
+  if (!activeChildId) return;
+  const el = document.getElementById('child-result');
+  el.innerHTML = '<div class="card" style="color:var(--text-dim);font-size:13px">推荐活动中…</div>';
+  try {
+    const activities = await api(`/api/child/${activeChildId}/activities`);
+    el.innerHTML = `<div class="card" style="padding:14px 16px">
+      <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:10px">🎨 活动推荐</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        ${(activities||[]).map(a=>`
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--bg-secondary);border-radius:6px">
+            <span class="tag tag-blue" style="font-size:10px">${escapeHtml(a.category)}</span>
+            <span style="font-size:13px;font-weight:500;flex:1">${escapeHtml(a.name)}</span>
+            <span style="font-size:11px;color:var(--text-dim)">${escapeHtml(a.reason)}</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  } catch (e) {
+    el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(e.message)}</div>`;
+  }
+});
+
+document.getElementById('btn-child-intelligence')?.addEventListener('click', async () => {
+  if (!activeChildId) return;
+  const el = document.getElementById('child-result');
+  el.innerHTML = '<div class="card" style="color:var(--text-dim);font-size:13px">评估中…</div>';
+  try {
+    const profile = await api(`/api/child/${activeChildId}/intelligence`);
+    if (profile.error) { el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(profile.error)}</div>`; return; }
+    const INTEL_LABELS = {
+      linguistic:'语言', logical_math:'逻辑数学', spatial:'空间', musical:'音乐',
+      bodily_kinesthetic:'身体运动', interpersonal:'人际', intrapersonal:'自我认知', naturalist:'自然探索'
+    };
+    const scores = profile.scores || {};
+    const dominant = profile.dominantIntelligences || [];
+    el.innerHTML = `<div class="card" style="padding:14px 16px">
+      <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:10px">🧠 多元智能评估（Gardner 8维度）</div>
+      <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:12px">
+        ${Object.entries(scores).map(([k,v])=>{
+          const pct = Math.round(v*10);
+          const isDom = dominant.includes(k);
+          return `<div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:12px;min-width:60px;color:${isDom?'var(--accent)':'var(--text-secondary)'}">${INTEL_LABELS[k]||k}</span>
+            <div style="flex:1;height:8px;background:var(--bg-secondary);border-radius:4px;overflow:hidden">
+              <div style="width:${pct}%;height:100%;background:${isDom?'var(--accent)':'var(--border-mid, #30363d)'};border-radius:4px;transition:width 0.3s"></div>
+            </div>
+            <span style="font-size:11px;color:var(--text-dim);min-width:24px">${Number(v).toFixed(1)}</span>
+          </div>`;
+        }).join('')}
+      </div>
+      <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px">学习风格建议</div>
+      ${(profile.learningStyleSuggestions||[]).map(s=>`<div style="font-size:12px;color:var(--text-dim);margin-bottom:3px">💡 ${escapeHtml(s)}</div>`).join('')}
+      ${profile.careerPathHints?.length ? `<div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin:8px 0 4px">未来方向参考</div>
+        ${profile.careerPathHints.map(h=>`<div style="font-size:12px;color:var(--text-dim);margin-bottom:3px">🚀 ${escapeHtml(h)}</div>`).join('')}` : ''}
+    </div>`;
+  } catch (e) {
+    el.innerHTML = `<div class="card" style="color:var(--data-red)">${escapeHtml(e.message)}</div>`;
+  }
+});
+
+document.getElementById('btn-child-advice')?.addEventListener('click', async () => {
+  const question = document.getElementById('child-question').value.trim();
+  if (!question) return;
+  const el = document.getElementById('child-advice-result');
+  el.className = 'ai-advice-box loading';
+  el.textContent = 'AI 分析中…';
+  el.classList.remove('hidden');
+  try {
+    const res = await api('/api/child/advice', { method: 'POST', body: { question } });
+    el.className = 'ai-advice-box';
+    el.textContent = res.advice || res.content || '暂无建议';
+  } catch (e) {
+    el.className = 'ai-advice-box';
+    el.textContent = `获取建议失败：${e.message}`;
+  }
 });

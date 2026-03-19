@@ -25,7 +25,7 @@ beforeEach(() => {
 const arbCapability = fc.constantFrom<CapabilityType>('text', 'vision', 'code', 'math', 'reasoning', 'multilingual');
 const arbDomain = fc.constantFrom<DomainType>(
   'time_management', 'wealth_planning', 'health_planning',
-  'child_education', 'academic_tutoring', 'social_assistant', 'professional_work',
+  'child_education', 'academic_tutoring', 'research_assistant', 'professional_work',
 );
 
 const arbModelConfig = fc.record({

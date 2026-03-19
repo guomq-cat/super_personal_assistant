@@ -19,7 +19,7 @@ import type { AdapterInfo } from '../../types/model.js';
 
 const ALL_DOMAINS: DomainType[] = [
   'time_management', 'wealth_planning', 'health_planning',
-  'child_education', 'academic_tutoring', 'social_assistant', 'professional_work',
+  'child_education', 'academic_tutoring', 'research_assistant', 'professional_work',
 ];
 
 const DOMAIN_KEYWORDS: Record<DomainType, string[]> = {
@@ -28,7 +28,7 @@ const DOMAIN_KEYWORDS: Record<DomainType, string[]> = {
   health_planning: ['健康', '运动', '饮食', '体重', '血压', '睡眠', 'health', 'exercise', 'diet', 'weight', 'sleep'],
   child_education: ['孩子', '教育', '学校', '课外', '兴趣', '成长', 'child', 'education', 'school', 'parenting'],
   academic_tutoring: ['学习', '作业', '考试', '数学', '物理', '解题', 'study', 'homework', 'exam', 'math', 'physics'],
-  social_assistant: ['社交', '邀请', '感谢', '道歉', '礼仪', 'social', 'invitation', 'thank', 'apology', 'etiquette'],
+  research_assistant: ['社交', '邀请', '感谢', '道歉', '礼仪', 'social', 'invitation', 'thank', 'apology', 'etiquette'],
   professional_work: ['工作', '项目', '报告', '演示', '代码', 'work', 'project', 'report', 'presentation', 'code'],
 };
 

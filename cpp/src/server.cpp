@@ -324,6 +324,264 @@ void startServer(int port, const std::string& publicDir) {
         res.set_content(arr.dump(), "application/json");
     });
 
+    // ===== Safety - Extended =====
+    svr.Get("/api/safety/age-mode", [](const httplib::Request&, httplib::Response& res) {
+        res.set_content(json({{"ageMode", g_ethicalPolicy.getAgeMode()}}).dump(), "application/json");
+    });
+
+    svr.Post("/api/safety/age-mode", [](const httplib::Request& req, httplib::Response& res) {
+        auto body = json::parse(req.body);
+        std::string mode = body.value("ageMode", "adult");
+        if (mode != "adult" && mode != "child") {
+            res.status = 400;
+            res.set_content(json({{"error", "无效的年龄模式"}}).dump(), "application/json");
+            return;
+        }
+        g_ethicalPolicy.setAgeMode(mode);
+        res.set_content(json({{"ok", true}, {"ageMode", mode}}).dump(), "application/json");
+    });
+
+    svr.Get("/api/safety/strictness", [](const httplib::Request&, httplib::Response& res) {
+        res.set_content(json({{"strictness", g_ethicalPolicy.getStrictness()}}).dump(), "application/json");
+    });
+
+    svr.Post("/api/safety/strictness", [](const httplib::Request& req, httplib::Response& res) {
+        auto body = json::parse(req.body);
+        std::string level = body.value("strictness", "medium");
+        if (level != "low" && level != "medium" && level != "high") {
+            res.status = 400;
+            res.set_content(json({{"error", "无效的严格程度"}}).dump(), "application/json");
+            return;
+        }
+        g_ethicalPolicy.setStrictness(level);
+        res.set_content(json({{"ok", true}, {"strictness", level}}).dump(), "application/json");
+    });
+
+    svr.Get("/api/safety/custom-rules", [](const httplib::Request&, httplib::Response& res) {
+        res.set_content(g_ethicalPolicy.getCustomRules().dump(), "application/json");
+    });
+
+    svr.Post("/api/safety/custom-rules", [](const httplib::Request& req, httplib::Response& res) {
+        auto body = json::parse(req.body);
+        std::string name = body.value("name", "");
+        std::string pattern = body.value("pattern", "");
+        if (name.empty() || pattern.empty()) {
+            res.status = 400;
+            res.set_content(json({{"error", "规则名称和模式不能为空"}}).dump(), "application/json");
+            return;
+        }
+        auto rule = g_ethicalPolicy.addCustomRule(name, pattern, body.value("action", "block"));
+        res.set_content(rule.dump(), "application/json");
+    });
+
+    svr.Delete(R"(/api/safety/custom-rules/([^/]+))", [](const httplib::Request& req, httplib::Response& res) {
+        g_ethicalPolicy.removeCustomRule(req.matches[1]);
+        res.set_content(json({{"ok", true}}).dump(), "application/json");
+    });
+
+    // ===== Audit - Extended =====
+    svr.Get("/api/audit/logs", [](const httplib::Request& req, httplib::Response& res) {
+        std::string eventType = req.has_param("eventType") ? req.get_param_value("eventType") : "";
+        auto logs = g_auditLogger.queryLogs(eventType);
+        json arr = json::array();
+        for (auto& l : logs) {
+            arr.push_back({{"id", l.id}, {"eventType", l.eventType},
+                           {"details", l.details}, {"timestamp", l.timestamp}});
+        }
+        res.set_content(arr.dump(), "application/json");
+    });
+
+    svr.Get("/api/audit/export", [](const httplib::Request& req, httplib::Response& res) {
+        std::string format = req.has_param("format") ? req.get_param_value("format") : "json";
+        auto logs = g_auditLogger.queryLogs("");
+        if (format == "csv") {
+            std::string csv = "id,eventType,timestamp\n";
+            for (auto& l : logs) {
+                csv += l.id + "," + l.eventType + "," + std::to_string(l.timestamp) + "\n";
+            }
+            res.set_header("Content-Type", "text/csv");
+            res.set_header("Content-Disposition", "attachment; filename=\"audit-logs.csv\"");
+            res.set_content(csv, "text/csv");
+        } else {
+            json arr = json::array();
+            for (auto& l : logs) {
+                arr.push_back({{"id", l.id}, {"eventType", l.eventType},
+                               {"details", l.details}, {"timestamp", l.timestamp}});
+            }
+            res.set_header("Content-Disposition", "attachment; filename=\"audit-logs.json\"");
+            res.set_content(arr.dump(), "application/json");
+        }
+    });
+
+    // ===== Cloud - Extended =====
+    svr.Get("/api/cloud/hybrid-mode", [](const httplib::Request&, httplib::Response& res) {
+        auto summary = g_cloudProvider.getCostSummary();
+        auto limits = g_cloudProvider.getCostLimits();
+        res.set_content(json({
+            {"enabled", g_cloudProvider.isHybridModeEnabled()},
+            {"costSummary", {
+                {"totalCostUSD", summary.totalCostUSD},
+                {"dailyCostUSD", summary.dailyCostUSD},
+                {"monthlyCostUSD", summary.monthlyCostUSD},
+                {"callCount", summary.callCount}
+            }},
+            {"costLimits", {
+                {"dailyLimitUSD", limits.dailyLimitUSD},
+                {"monthlyLimitUSD", limits.monthlyLimitUSD}
+            }}
+        }).dump(), "application/json");
+    });
+
+    svr.Post("/api/cloud/hybrid-mode", [](const httplib::Request& req, httplib::Response& res) {
+        auto body = json::parse(req.body);
+        g_cloudProvider.setHybridMode(body.value("enabled", false));
+        res.set_content(json({{"ok", true}, {"enabled", g_cloudProvider.isHybridModeEnabled()}}).dump(), "application/json");
+    });
+
+    svr.Post("/api/cloud/cost-limits", [](const httplib::Request& req, httplib::Response& res) {
+        auto body = json::parse(req.body);
+        double daily = body.contains("dailyLimitUSD") && !body["dailyLimitUSD"].is_null()
+            ? body["dailyLimitUSD"].get<double>() : -1.0;
+        double monthly = body.contains("monthlyLimitUSD") && !body["monthlyLimitUSD"].is_null()
+            ? body["monthlyLimitUSD"].get<double>() : -1.0;
+        g_cloudProvider.setCostLimit(daily, monthly);
+        auto limits = g_cloudProvider.getCostLimits();
+        res.set_content(json({
+            {"ok", true},
+            {"limits", {{"dailyLimitUSD", limits.dailyLimitUSD}, {"monthlyLimitUSD", limits.monthlyLimitUSD}}}
+        }).dump(), "application/json");
+    });
+
+    // ===== Model Selection =====
+    svr.Get("/api/models/selection", [](const httplib::Request&, httplib::Response& res) {
+        res.set_content(json({
+            {"mode", g_selector.getSelectionMode()},
+            {"manualModelId", g_selector.getManualSelection()}
+        }).dump(), "application/json");
+    });
+
+    svr.Post("/api/models/selection", [](const httplib::Request& req, httplib::Response& res) {
+        auto body = json::parse(req.body);
+        if (body.contains("modelId") && !body["modelId"].is_null()) {
+            g_selector.setManualSelection(body["modelId"].get<std::string>());
+        } else {
+            g_selector.clearManualSelection();
+        }
+        res.set_content(json({
+            {"ok", true},
+            {"mode", g_selector.getSelectionMode()},
+            {"modelId", g_selector.getManualSelection()}
+        }).dump(), "application/json");
+    });
+
+    // ===== Health Report =====
+    svr.Get("/api/health/report", [](const httplib::Request&, httplib::Response& res) {
+        int64_t now = now_ms();
+        // Month start (approximate: 30 days ago)
+        int64_t monthStart = now - 30LL * 24 * 60 * 60 * 1000;
+        auto report = g_healthManager.generateHealthReport(monthStart, now);
+        res.set_content(report.dump(), "application/json");
+    });
+
+    // ===== Finance Anomalies =====
+    svr.Get("/api/finance/anomalies", [](const httplib::Request&, httplib::Response& res) {
+        int64_t now = now_ms();
+        int64_t threeMonthsAgo = now - 90LL * 24 * 60 * 60 * 1000;
+        auto anomalies = g_financeManager.detectAnomalies(threeMonthsAgo, now);
+        res.set_content(json({{"anomalies", anomalies}, {"count", anomalies.size()}}).dump(), "application/json");
+    });
+
+    // ===== Proactive Preferences =====
+    svr.Get("/api/proactive/preferences", [](const httplib::Request&, httplib::Response& res) {
+        res.set_content(g_proactiveEngine.getNotificationPreferences("default-user").dump(), "application/json");
+    });
+
+    svr.Post("/api/proactive/preferences", [](const httplib::Request& req, httplib::Response& res) {
+        auto body = json::parse(req.body);
+        g_proactiveEngine.setNotificationPreferences("default-user", body);
+        res.set_content(json({{"ok", true}}).dump(), "application/json");
+    });
+
+    // ===== Knowledge Base Management =====
+    svr.Get("/api/kb/bases", [](const httplib::Request&, httplib::Response& res) {
+        res.set_content(g_ragEngine.listKnowledgeBases().dump(), "application/json");
+    });
+
+    svr.Post("/api/kb/bases", [](const httplib::Request& req, httplib::Response& res) {
+        auto body = json::parse(req.body);
+        std::string name = body.value("name", "");
+        if (name.empty()) {
+            res.status = 400;
+            res.set_content(json({{"error", "知识库名称不能为空"}}).dump(), "application/json");
+            return;
+        }
+        auto kb = g_ragEngine.createKnowledgeBase(name, body.value("description", ""), body.value("domain", "professional_work"));
+        res.set_content(kb.dump(), "application/json");
+    });
+
+    svr.Get(R"(/api/kb/bases/([^/]+)$)", [](const httplib::Request& req, httplib::Response& res) {
+        auto kb = g_ragEngine.getKnowledgeBase(req.matches[1]);
+        if (kb.is_null()) {
+            res.status = 404;
+            res.set_content(json({{"error", "知识库不存在"}}).dump(), "application/json");
+            return;
+        }
+        res.set_content(kb.dump(), "application/json");
+    });
+
+    svr.Delete(R"(/api/kb/bases/([^/]+)$)", [](const httplib::Request& req, httplib::Response& res) {
+        g_ragEngine.deleteKnowledgeBase(req.matches[1]);
+        res.set_content(json({{"ok", true}}).dump(), "application/json");
+    });
+
+    svr.Get(R"(/api/kb/bases/([^/]+)/items)", [](const httplib::Request& req, httplib::Response& res) {
+        res.set_content(g_ragEngine.listKnowledgeItems(req.matches[1]).dump(), "application/json");
+    });
+
+    svr.Post(R"(/api/kb/bases/([^/]+)/items)", [](const httplib::Request& req, httplib::Response& res) {
+        auto body = json::parse(req.body);
+        std::string content = body.value("content", "");
+        if (content.empty()) {
+            res.status = 400;
+            res.set_content(json({{"error", "内容不能为空"}}).dump(), "application/json");
+            return;
+        }
+        KnowledgeMetadata meta;
+        meta.domain = DomainType::professional_work;
+        meta.category = "user_input";
+        meta.userId = "default-user";
+        meta.timestamp = now_ms();
+        auto docId = g_ragEngine.ingest(content, meta);
+        res.set_content(json({{"itemId", docId}, {"ok", true}}).dump(), "application/json");
+    });
+
+    svr.Delete(R"(/api/kb/items/([^/]+))", [](const httplib::Request& req, httplib::Response& res) {
+        g_ragEngine.deleteKnowledgeItem(req.matches[1]);
+        res.set_content(json({{"ok", true}}).dump(), "application/json");
+    });
+
+    svr.Get(R"(/api/kb/bases/([^/]+)/export)", [](const httplib::Request& req, httplib::Response& res) {
+        std::string format = req.has_param("format") ? req.get_param_value("format") : "json";
+        auto data = g_ragEngine.exportKnowledgeBase(req.matches[1], format);
+        if (format == "markdown") {
+            res.set_header("Content-Type", "text/markdown");
+        }
+        res.set_content(data, format == "markdown" ? "text/markdown" : "application/json");
+    });
+
+    svr.Get("/api/kb/stats", [](const httplib::Request&, httplib::Response& res) {
+        res.set_content(g_ragEngine.getStats().dump(), "application/json");
+    });
+
+    // ===== Research (stub - C++ backend) =====
+    svr.Get("/api/skills", [](const httplib::Request&, httplib::Response& res) {
+        res.set_content(json::array().dump(), "application/json");
+    });
+
+    svr.Get("/api/research/paperbanana/status", [](const httplib::Request&, httplib::Response& res) {
+        res.set_content(json({{"installed", false}, {"message", "C++ 后端不支持 PaperBanana，请使用 TypeScript 后端"}}).dump(), "application/json");
+    });
+
     // ===== Safety =====
     svr.Post("/api/safety/review", [](const httplib::Request& req, httplib::Response& res) {
         auto body = json::parse(req.body);

@@ -25,7 +25,7 @@ const DOMAIN_KEYWORDS: Record<DomainType, string[]> = {
   health_planning: ['健康', '运动', '饮食', '体重', '血压', '睡眠', 'health', 'exercise', 'diet', 'weight', 'sleep'],
   child_education: ['孩子', '教育', '学校', '课外', '兴趣', '成长', 'child', 'education', 'school', 'parenting'],
   academic_tutoring: ['学习', '作业', '考试', '数学', '物理', '解题', 'study', 'homework', 'exam', 'math', 'physics'],
-  social_assistant: ['社交', '邀请', '感谢', '道歉', '礼仪', 'social', 'invitation', 'thank', 'apology', 'etiquette'],
+  research_assistant: ['论文', '文献', '科研', '学术', '引用', '期刊', 'paper', 'research', 'arxiv', 'citation', 'academic', 'scholar'],
   professional_work: ['工作', '项目', '报告', '演示', '代码', 'work', 'project', 'report', 'presentation', 'code'],
 };
 
@@ -120,8 +120,9 @@ export class DomainRouterImpl {
   /**
    * Full routing pipeline:
    * classify → select model → switch LoRA (if confident) → RAG retrieve → generate → return AssistantResponse
+   * @param knowledgeBaseId 可选：指定知识库 ID，对话时结合该知识库推理
    */
-  async route(message: ChatMessage, sessionContext: SessionContext): Promise<AssistantResponse> {
+  async route(message: ChatMessage, sessionContext: SessionContext, knowledgeBaseId?: string): Promise<AssistantResponse> {
     // 1. Classify domain
     const classification = this.classifyDomain(message);
 
@@ -162,6 +163,7 @@ export class DomainRouterImpl {
     const ragResults = queryText
       ? await this.ragEngine.retrieve(queryText, {
           domain: classification.primaryDomain ?? undefined,
+          knowledgeBaseId: knowledgeBaseId,
           topK: 5,
           minSimilarity: 0.5,
         })

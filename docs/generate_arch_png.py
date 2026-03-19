@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 import os, math
 
 # ── 输出配置 ──────────────────────────────────────────────────────────
-OUTPUT = "docs/系统架构图.png"
+OUTPUT = "docs/architecture.png"
 SCALE  = 3          # 3x 超清，最终 ~3500x2480px
 W_PT   = 1190       # A3 横向 pt 宽
 H_PT   = 842        # A3 横向 pt 高
@@ -46,7 +46,7 @@ def load_font(size):
     return ImageFont.load_default()
 
 # 预加载字体
-F = {s: load_font(s*S) for s in [6, 7, 8, 9, 10, 11, 13, 16, 20, 24]}
+F = {s: load_font(s*S) for s in [7, 8, 9, 10, 11, 12, 14, 17, 22, 26]}
 
 # ── 绘图工具 ──────────────────────────────────────────────────────────
 def rr(draw, x, y, w, h, r=8, fill=None, outline=None, width=1):
@@ -59,7 +59,7 @@ def rr(draw, x, y, w, h, r=8, fill=None, outline=None, width=1):
         draw.rounded_rectangle([x, y, x+w, y+h], radius=r, fill=None,
                                 outline=outline, width=width)
 
-def txt(draw, text, x, y, size=9, color=TEXT_WHITE, anchor="la"):
+def txt(draw, text, x, y, size=10, color=TEXT_WHITE, anchor="la"):
     draw.text((int(x), int(y)), text, font=F[size], fill=color, anchor=anchor)
 
 def card(draw, x, y, w, h, accent, r=6*S):
@@ -109,15 +109,15 @@ def generate():
     draw.rectangle([0, 0, W, HEADER_H], fill=BG_HEADER)
     draw.line([(0, HEADER_H), (W, HEADER_H)], fill=ACCENT_GREEN, width=S)
 
-    txt(draw, "DayDayUP 超级个人助理", W//2, 28*S, size=24, color=TEXT_WHITE, anchor="mm")
-    txt(draw, "系统架构图  ·  System Architecture Diagram", W//2, 62*S, size=11,
+    txt(draw, "DayDayUP 超级个人助理", W//2, 28*S, size=26, color=TEXT_WHITE, anchor="mm")
+    txt(draw, "系统架构图  ·  System Architecture Diagram", W//2, 62*S, size=12,
         color=TEXT_GRAY, anchor="mm")
-    txt(draw, "v2.0  |  2026.03", 22*S, 55*S, size=8, color=TEXT_GRAY, anchor="lm")
+    txt(draw, "v2.0  |  2026.03", 22*S, 55*S, size=9, color=TEXT_GRAY, anchor="lm")
 
     # 右上角标签
     rr(draw, W-148*S, 28*S, 130*S, 44*S, r=8*S,
        fill=blend(ACCENT_GREEN, 0.12), outline=ACCENT_GREEN, width=S)
-    txt(draw, "● 本地优先  ·  隐私保护", W-83*S, 50*S, size=8, color=ACCENT_GREEN, anchor="mm")
+    txt(draw, "● 本地优先  ·  隐私保护", W-83*S, 50*S, size=9, color=ACCENT_GREEN, anchor="mm")
 
     # ── 布局常量 ──────────────────────────────────────────────────────
     TOP    = HEADER_H + 12*S
@@ -174,8 +174,8 @@ def generate():
     ww = CW * 0.56 - PAD
     wh = h1 - 2*PAD
     card(draw, wx, y1+PAD, ww, wh, ACCENT_GREEN)
-    txt(draw, "🌐  Web UI  —  ChatGPT 风格界面", wx+ww//2, y1+PAD+18*S, size=10, color=TEXT_WHITE, anchor="mm")
-    txt(draw, "11 个功能面板", wx+ww//2, y1+PAD+32*S, size=8, color=ACCENT_GREEN, anchor="mm")
+    txt(draw, "🌐  Web UI  —  ChatGPT 风格界面", wx+ww//2, y1+PAD+18*S, size=11, color=TEXT_WHITE, anchor="mm")
+    txt(draw, "11 个功能面板", wx+ww//2, y1+PAD+32*S, size=9, color=ACCENT_GREEN, anchor="mm")
     panels = ["💬 对话", "✅ 任务", "💰 财务", "🏥 健康", "📚 知识库", "⚙️ 系统",
               "📋 简报", "🔗 洞察", "📈 进化", "🔍 审计", "🔬 科研"]
     pw = (ww - 2*PAD) / 6
@@ -184,20 +184,20 @@ def generate():
         px2 = wx + PAD + idx * pw
         rr(draw, px2, y1+PAD+42*S, pw-3*S, ph, r=4*S,
            fill=blend(ACCENT_GREEN, 0.08), outline=BORDER_MID, width=S)
-        txt(draw, p, px2+(pw-3*S)//2, y1+PAD+42*S+ph//2, size=7, color=TEXT_LIGHT, anchor="mm")
+        txt(draw, p, px2+(pw-3*S)//2, y1+PAD+42*S+ph//2, size=8, color=TEXT_LIGHT, anchor="mm")
     for idx, p in enumerate(panels[6:]):
         px2 = wx + PAD + idx * pw
         rr(draw, px2, y1+PAD+42*S+ph+4*S, pw-3*S, ph, r=4*S,
            fill=blend(ACCENT_GREEN, 0.08), outline=BORDER_MID, width=S)
-        txt(draw, p, px2+(pw-3*S)//2, y1+PAD+42*S+ph+4*S+ph//2, size=7, color=TEXT_LIGHT, anchor="mm")
+        txt(draw, p, px2+(pw-3*S)//2, y1+PAD+42*S+ph+4*S+ph//2, size=8, color=TEXT_LIGHT, anchor="mm")
 
     # CLI 卡片
     cx2 = wx + ww + PAD
     cw2 = CW - ww - 3*PAD
     card(draw, cx2, y1+PAD, cw2, wh, ACCENT_CYAN)
-    txt(draw, "⌨️  CLI", cx2+cw2//2, y1+PAD+20*S, size=10, color=TEXT_WHITE, anchor="mm")
-    txt(draw, "命令行界面", cx2+cw2//2, y1+PAD+34*S, size=8, color=TEXT_GRAY, anchor="mm")
-    txt(draw, "npm start", cx2+cw2//2, y1+PAD+wh//2+4*S, size=9, color=ACCENT_CYAN, anchor="mm")
+    txt(draw, "⌨️  CLI", cx2+cw2//2, y1+PAD+20*S, size=11, color=TEXT_WHITE, anchor="mm")
+    txt(draw, "命令行界面", cx2+cw2//2, y1+PAD+34*S, size=9, color=TEXT_GRAY, anchor="mm")
+    txt(draw, "npm start", cx2+cw2//2, y1+PAD+wh//2+4*S, size=10, color=ACCENT_CYAN, anchor="mm")
 
     # ── 层2：安全层 ───────────────────────────────────────────────────
     y2, h2 = L[1], layer_h
@@ -214,10 +214,10 @@ def generate():
     for i, (title, sub, items, col) in enumerate(safety):
         sx = CARD_LEFT + PAD + i*(sw+PAD)
         card(draw, sx, y2+PAD, sw, sh, col)
-        txt(draw, title, sx+sw//2, y2+PAD+18*S, size=9, color=TEXT_WHITE, anchor="mm")
-        txt(draw, sub, sx+sw//2, y2+PAD+30*S, size=7, color=col, anchor="mm")
+        txt(draw, title, sx+sw//2, y2+PAD+18*S, size=10, color=TEXT_WHITE, anchor="mm")
+        txt(draw, sub, sx+sw//2, y2+PAD+30*S, size=8, color=col, anchor="mm")
         for j, item in enumerate(items):
-            txt(draw, "▸ "+item, sx+10*S, y2+PAD+42*S+j*16*S, size=7, color=TEXT_GRAY)
+            txt(draw, "▸ "+item, sx+10*S, y2+PAD+42*S+j*16*S, size=8, color=TEXT_GRAY)
 
 
     # ── 层3：路由层 ───────────────────────────────────────────────────
@@ -226,17 +226,17 @@ def generate():
     rh = h3 - 2*PAD
     card(draw, CARD_LEFT+PAD, y3+PAD, rw, rh, ACCENT_ORANGE)
     txt(draw, "🔀  Domain_Router  —  领域路由器", CARD_LEFT+PAD+rw//2, y3+PAD+18*S,
-        size=10, color=TEXT_WHITE, anchor="mm")
+        size=11, color=TEXT_WHITE, anchor="mm")
     txt(draw, "三层路由策略：关键词匹配  →  语义分析  →  上下文推断  |  支持多领域消息识别与标注",
-        CARD_LEFT+PAD+rw//2, y3+PAD+30*S, size=7, color=TEXT_GRAY, anchor="mm")
-    domains = ["⏰ 时间管理", "💰 财富规划", "🏥 健康规划", "👶 儿童教育", "📚 学业辅导", "🤝 社交辅助", "💼 专业工作"]
+        CARD_LEFT+PAD+rw//2, y3+PAD+30*S, size=8, color=TEXT_GRAY, anchor="mm")
+    domains = ["⏰ 时间管理", "💰 财富规划", "🏥 健康规划", "👶 儿童教育", "📚 学业辅导", "🔬 科研助手", "💼 专业工作"]
     dw = (rw - 2*PAD) / 7
     dh = rh - 44*S
     for i, d in enumerate(domains):
         dx = CARD_LEFT + 2*PAD + i*dw
         rr(draw, dx, y3+PAD+40*S, dw-4*S, dh, r=5*S,
            fill=blend(ACCENT_ORANGE, 0.12), outline=ACCENT_ORANGE, width=S)
-        txt(draw, d, dx+(dw-4*S)//2, y3+PAD+40*S+dh//2, size=7, color=TEXT_LIGHT, anchor="mm")
+        txt(draw, d, dx+(dw-4*S)//2, y3+PAD+40*S+dh//2, size=8, color=TEXT_LIGHT, anchor="mm")
 
     # ── 层4：推理层 ───────────────────────────────────────────────────
     y4, h4 = L[3], layer_h
@@ -261,11 +261,11 @@ def generate():
         card(draw, ix, y4+PAD, iw, ih, col)
         lines = title.split("\n")
         for li, line in enumerate(lines):
-            txt(draw, line, ix+iw//2, y4+PAD+16*S+li*16*S, size=8, color=TEXT_WHITE, anchor="mm")
-        txt(draw, sub, ix+iw//2, y4+PAD+16*S+len(lines)*16*S+4*S, size=7, color=col, anchor="mm")
+            txt(draw, line, ix+iw//2, y4+PAD+16*S+li*16*S, size=9, color=TEXT_WHITE, anchor="mm")
+        txt(draw, sub, ix+iw//2, y4+PAD+16*S+len(lines)*16*S+4*S, size=8, color=col, anchor="mm")
         for j, item in enumerate(items):
             txt(draw, "▸ "+item, ix+8*S, y4+PAD+16*S+len(lines)*16*S+20*S+j*15*S,
-                size=6, color=TEXT_GRAY)
+                size=7, color=TEXT_GRAY)
 
     # ── 层5：业务层 ───────────────────────────────────────────────────
     y5, h5 = L[4], layer_h
@@ -292,11 +292,11 @@ def generate():
         card(draw, bx, y5+PAD, bw-3*S, bh, col)
         lines = title.split("\n")
         for li, line in enumerate(lines):
-            txt(draw, line, bx+(bw-3*S)//2, y5+PAD+14*S+li*14*S, size=7, color=TEXT_WHITE, anchor="mm")
-        txt(draw, sub, bx+(bw-3*S)//2, y5+PAD+14*S+len(lines)*14*S+3*S, size=6, color=col, anchor="mm")
+            txt(draw, line, bx+(bw-3*S)//2, y5+PAD+14*S+li*14*S, size=8, color=TEXT_WHITE, anchor="mm")
+        txt(draw, sub, bx+(bw-3*S)//2, y5+PAD+14*S+len(lines)*14*S+3*S, size=7, color=col, anchor="mm")
         for j, item in enumerate(items):
             txt(draw, "· "+item, bx+6*S, y5+PAD+14*S+len(lines)*14*S+18*S+j*13*S,
-                size=6, color=TEXT_GRAY)
+                size=7, color=TEXT_GRAY)
 
     # ── 层6：数据层 ───────────────────────────────────────────────────
     y6, h6 = L[5], layer_h
@@ -313,16 +313,16 @@ def generate():
         dw = w_r*(CW-2*PAD) - PAD
         dh = h6 - 2*PAD
         card(draw, dx, y6+PAD, dw, dh, col)
-        txt(draw, title, dx+dw//2, y6+PAD+18*S, size=9, color=TEXT_WHITE, anchor="mm")
-        txt(draw, sub, dx+dw//2, y6+PAD+30*S, size=7, color=col, anchor="mm")
+        txt(draw, title, dx+dw//2, y6+PAD+18*S, size=10, color=TEXT_WHITE, anchor="mm")
+        txt(draw, sub, dx+dw//2, y6+PAD+30*S, size=8, color=col, anchor="mm")
         for j, item in enumerate(items):
-            txt(draw, item, dx+dw//2, y6+PAD+44*S+j*15*S, size=7, color=TEXT_GRAY, anchor="mm")
+            txt(draw, item, dx+dw//2, y6+PAD+44*S+j*15*S, size=8, color=TEXT_GRAY, anchor="mm")
 
     # ── 层间箭头 ──────────────────────────────────────────────────────
     mid_x = CARD_LEFT + CW // 2
     for i in range(1, 6):
         arrow_down(draw, mid_x, L[i]-2*S, L[i]+14*S, color=ACCENT_GREEN)
-    txt(draw, "HTTP REST API", mid_x+10*S, L[1]+4*S, size=7, color=ACCENT_GREEN)
+    txt(draw, "HTTP REST API", mid_x+10*S, L[1]+4*S, size=8, color=ACCENT_GREEN)
 
     # ── 图例 ──────────────────────────────────────────────────────────
     leg_x = W - 160*S
@@ -337,18 +337,18 @@ def generate():
     ]
     rr(draw, leg_x-6*S, leg_y-6*S, 148*S, len(legend)*16*S+14*S, r=6*S,
        fill=BG_HEADER, outline=BORDER_DIM, width=S)
-    txt(draw, "图例", leg_x+68*S, leg_y+2*S, size=7, color=TEXT_GRAY, anchor="mm")
+    txt(draw, "图例", leg_x+68*S, leg_y+2*S, size=8, color=TEXT_GRAY, anchor="mm")
     for i, (col, label) in enumerate(legend):
         ly2 = leg_y + 12*S + i*16*S
         rr(draw, leg_x, ly2, 22*S, 10*S, r=3*S, fill=col)
-        txt(draw, label, leg_x+28*S, ly2+5*S, size=7, color=TEXT_LIGHT, anchor="lm")
+        txt(draw, label, leg_x+28*S, ly2+5*S, size=8, color=TEXT_LIGHT, anchor="lm")
 
     # ── 底部信息栏 ────────────────────────────────────────────────────
     draw.line([(0, H-26*S), (W, H-26*S)], fill=BORDER_DIM, width=S)
     txt(draw, "DayDayUP 超级个人助理  ·  本地优先 · 隐私保护 · 开源免费",
-        W//2, H-16*S, size=8, color=TEXT_GRAY, anchor="mm")
+        W//2, H-16*S, size=9, color=TEXT_GRAY, anchor="mm")
     txt(draw, "TypeScript (Node.js) + C++ 双后端  ·  Ollama / DeepSeek / Claude / Qwen  ·  148 测试用例",
-        W//2, H-6*S, size=7, color=BORDER_MID, anchor="mm")
+        W//2, H-6*S, size=8, color=BORDER_MID, anchor="mm")
 
     # ── 保存 ──────────────────────────────────────────────────────────
     img.save(OUTPUT, "PNG", dpi=(300, 300))

@@ -11,7 +11,7 @@ export type DomainType =
   | 'health_planning'
   | 'child_education'
   | 'academic_tutoring'
-  | 'social_assistant'
+  | 'research_assistant'
   | 'professional_work';
 
 // ===== 模态类型 =====

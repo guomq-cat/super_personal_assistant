@@ -256,7 +256,7 @@ ${data.tasks.slice(0, 5).map(t => `- ${t.title}（优先级: ${t.priority}${t.de
       health_planning:  `🏥 我来帮您管理健康。请在健康面板记录体重、血压、睡眠等数据，我会分析趋势并给出建议。${ragNote}`,
       child_education:  `👶 我来帮您规划孩子的教育。请告诉我孩子的年龄和具体需求，我会提供针对性的教育建议。${ragNote}`,
       academic_tutoring:`📖 我来帮您解答学习问题。请直接告诉我具体的题目或知识点，我会详细讲解。${ragNote}`,
-      social_assistant: `🤝 我来帮您处理社交事务。请告诉我具体场景，例如需要写感谢信、道歉信或邀请函，我来帮您起草。${ragNote}`,
+      research_assistant: `🔬 我来帮您进行科研辅助。请告诉我研究主题，我可以帮您搜索论文、分析文献或撰写学术文本。${ragNote}`,
       professional_work:`💼 我来帮您处理工作事务。请告诉我具体需求，例如写报告、分析问题或解答技术问题。${ragNote}`,
     };
 

@@ -16,7 +16,7 @@ import type { AdapterInfo, TrainingData, TrainingSample } from '../../types/mode
 
 const ALL_DOMAINS: DomainType[] = [
   'time_management', 'wealth_planning', 'health_planning',
-  'child_education', 'academic_tutoring', 'social_assistant', 'professional_work',
+  'child_education', 'academic_tutoring', 'research_assistant', 'professional_work',
 ];
 
 const arbDomain = fc.constantFrom(...ALL_DOMAINS);

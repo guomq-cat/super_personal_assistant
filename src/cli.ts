@@ -35,7 +35,7 @@ const c = {
 
 const ALL_DOMAINS: DomainType[] = [
   'time_management', 'wealth_planning', 'health_planning',
-  'child_education', 'academic_tutoring', 'social_assistant', 'professional_work',
+  'child_education', 'academic_tutoring', 'research_assistant', 'professional_work',
 ];
 
 const DOMAIN_LABELS: Record<DomainType, string> = {
@@ -44,7 +44,7 @@ const DOMAIN_LABELS: Record<DomainType, string> = {
   health_planning: '🏥 健康规划',
   child_education: '👶 儿童教育',
   academic_tutoring: '📚 学业辅导',
-  social_assistant: '🤝 社交辅助',
+  research_assistant: '🔬 科研助手',
   professional_work: '💼 专业工作',
 };
 

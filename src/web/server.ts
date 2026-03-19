@@ -32,6 +32,8 @@ import { EthicalPolicyImpl } from '../safety/ethical-policy.js';
 import { AuditLoggerImpl } from '../safety/audit-logger.js';
 import { CloudAPIProviderImpl } from '../cloud/cloud-api-provider.js';
 import { AIAgent } from '../llm/ai-agent.js';
+import { AcademicTutorImpl } from '../domains/academic-tutor.js';
+import { ChildEducationManagerImpl } from '../domains/child-education-manager.js';
 import type { DomainType } from '../types/common.js';
 import type { AdapterInfo } from '../types/model.js';
 import type { UserFeedback } from '../types/proactive.js';
@@ -39,7 +41,7 @@ import type { UserFeedback } from '../types/proactive.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ALL_DOMAINS: DomainType[] = [
   'time_management', 'wealth_planning', 'health_planning',
-  'child_education', 'academic_tutoring', 'social_assistant', 'professional_work',
+  'child_education', 'academic_tutoring', 'research_assistant', 'professional_work',
 ];
 
 function initSystem() {
@@ -95,11 +97,60 @@ app.get('/api/sessions', (_req, res) => { res.json(sys.chat.listSessions()); });
 // ===== Chat =====
 app.post('/api/sessions/:id/messages', async (req, res) => {
   try {
-    const { text } = req.body;
+    const { text, knowledgeBaseId } = req.body;
     const classification = sys.router.classifyDomain({ text, modality: 'text' });
-    const response = await sys.chat.sendMessage(req.params.id, { text, modality: 'text' });
+    const response = await sys.chat.sendMessage(req.params.id, { text, modality: 'text' }, knowledgeBaseId);
     res.json({ ...response, classification });
   } catch (err: any) { res.status(400).json({ error: err.message }); }
+});
+
+// ===== Multimodal Chat (image/audio upload) =====
+app.post('/api/sessions/:id/messages/multimodal', async (req: any, res: any) => {
+  try {
+    // Inline multer for this route (uploadMiddleware defined later but hoisted via closure)
+    await new Promise<void>((resolve, reject) => {
+      multer({ storage: multer.memoryStorage(), limits: { fileSize: 50 * 1024 * 1024 } })
+        .array('files', 5)(req, res, (err: any) => { if (err) reject(err); else resolve(); });
+    });
+    const files: Express.Multer.File[] = req.files ?? [];
+    const text: string = req.body.text || '';
+    const sessionId = req.params.id;
+
+    let imageInput: any = undefined;
+    let audioInput: any = undefined;
+    let modality: 'text' | 'image' | 'audio' = 'text';
+
+    for (const file of files) {
+      if (file.mimetype.startsWith('image/')) {
+        imageInput = { data: file.buffer, mimeType: file.mimetype, fileName: file.originalname };
+        modality = 'image';
+      } else if (file.mimetype.startsWith('audio/') || file.mimetype.startsWith('video/')) {
+        audioInput = { data: file.buffer, mimeType: file.mimetype };
+        modality = 'audio';
+      }
+    }
+
+    // If audio, transcribe first
+    let transcribedText = text;
+    if (audioInput) {
+      try {
+        const { STTEngineImpl } = await import('../multimodal/stt-engine.js');
+        const stt = new STTEngineImpl();
+        const result = await stt.transcribe(audioInput, { language: 'zh' });
+        transcribedText = result.text + (text ? `\n${text}` : '');
+      } catch (e: any) {
+        transcribedText = text || '[语音转录失败]';
+      }
+    }
+
+    const message = { text: transcribedText, image: imageInput, audio: audioInput, modality };
+    const classification = sys.router.classifyDomain(message);
+    const knowledgeBaseId: string | undefined = req.body.knowledgeBaseId || undefined;
+    const response = await sys.chat.sendMessage(sessionId, message, knowledgeBaseId);
+    res.json({ ...response, classification, transcribedText: audioInput ? transcribedText : undefined });
+  } catch (err: any) {
+    res.status(400).json({ error: err.message });
+  }
 });
 
 // ===== Status =====
@@ -643,6 +694,107 @@ app.post('/api/research/paperbanana/plot-code', async (req, res) => {
   } catch (e: any) {
     res.status(500).json({ error: e.message });
   }
+});
+
+// ===== Tutor (知识导师) =====
+app.post('/api/tutor/solve', (req, res) => {
+  try {
+    const tutor = new AcademicTutorImpl({ store: sys.dataStore });
+    const { problem, subject = '通用' } = req.body;
+    if (!problem) return res.status(400).json({ error: '缺少 problem' });
+    res.json(tutor.solveProblem(problem, subject));
+  } catch (e: any) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/tutor/weak-points', (req, res) => {
+  try {
+    const tutor = new AcademicTutorImpl({ store: sys.dataStore });
+    const { subject, weakPoints = [] } = req.body;
+    if (!subject) return res.status(400).json({ error: '缺少 subject' });
+    const records = [{ id: 'tmp', subject, weakPoints, score: 60, date: new Date(), childId: '' }];
+    res.json(tutor.identifyWeakPoints(records));
+  } catch (e: any) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/tutor/plan', (req, res) => {
+  try {
+    const tutor = new AcademicTutorImpl({ store: sys.dataStore });
+    const { name, grade = '', subjects = [] } = req.body;
+    if (!name) return res.status(400).json({ error: '缺少 name' });
+    const plan = tutor.generateLearningPlan({ name, grade, subjects }, []);
+    res.json(plan);
+  } catch (e: any) { res.status(500).json({ error: e.message }); }
+});
+
+// ===== Child Education (儿童教育) =====
+app.post('/api/child', (req, res) => {
+  try {
+    const mgr = new ChildEducationManagerImpl({ store: sys.dataStore });
+    const child = mgr.addChild(req.body);
+    res.json(child);
+  } catch (e: any) { res.status(500).json({ error: e.message }); }
+});
+
+app.get('/api/child/list', (_req, res) => {
+  try {
+    const mgr = new ChildEducationManagerImpl({ store: sys.dataStore });
+    const index: string[] = sys.dataStore.load<string[]>('child_index') ?? [];
+    const children = index.map((id: string) => mgr.getChild(id)).filter(Boolean);
+    res.json(children);
+  } catch (e: any) { res.status(500).json({ error: e.message }); }
+});
+
+app.delete('/api/child/:id', (req, res) => {
+  try {
+    sys.dataStore.delete(`child_${req.params.id}`);
+    const index: string[] = sys.dataStore.load<string[]>('child_index') ?? [];
+    sys.dataStore.save('child_index', index.filter((id: string) => id !== req.params.id));
+    res.json({ ok: true });
+  } catch (e: any) { res.status(500).json({ error: e.message }); }
+});
+
+app.get('/api/child/:id/plan', (req, res) => {
+  try {
+    const mgr = new ChildEducationManagerImpl({ store: sys.dataStore });
+    const plan = mgr.generateEducationPlan(req.params.id);
+    if (!plan) return res.status(404).json({ error: '未找到儿童档案' });
+    res.json(plan);
+  } catch (e: any) { res.status(500).json({ error: e.message }); }
+});
+
+app.get('/api/child/:id/milestones', (req, res) => {
+  try {
+    const mgr = new ChildEducationManagerImpl({ store: sys.dataStore });
+    res.json(mgr.getDevelopmentMilestones(req.params.id));
+  } catch (e: any) { res.status(500).json({ error: e.message }); }
+});
+
+app.get('/api/child/:id/activities', (req, res) => {
+  try {
+    const mgr = new ChildEducationManagerImpl({ store: sys.dataStore });
+    res.json(mgr.recommendActivities(req.params.id));
+  } catch (e: any) { res.status(500).json({ error: e.message }); }
+});
+
+app.get('/api/child/:id/intelligence', (req, res) => {
+  try {
+    const mgr = new ChildEducationManagerImpl({ store: sys.dataStore });
+    const child = mgr.getChild(req.params.id);
+    if (!child) return res.status(404).json({ error: '未找到儿童档案' });
+    res.json(mgr.assessMultipleIntelligences(child));
+  } catch (e: any) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/child/advice', async (req, res) => {
+  try {
+    const { question } = req.body;
+    if (!question) return res.status(400).json({ error: '缺少 question' });
+    const agentResult = await sys.aiAgent.generate(question, {
+      domain: 'child_education', confidence: 0.9,
+      messageHistory: [], ragResults: [], modelName: '',
+    });
+    res.json({ advice: agentResult.content });
+  } catch (e: any) { res.status(500).json({ error: e.message }); }
 });
 
 // ===== SPA fallback =====

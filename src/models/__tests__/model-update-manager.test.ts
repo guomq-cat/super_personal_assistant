@@ -86,7 +86,7 @@ describe('ModelUpdateManager', () => {
       // 验证所有 7 个领域都有微调历史
       const ALL_DOMAINS = [
         'time_management', 'wealth_planning', 'health_planning',
-        'child_education', 'academic_tutoring', 'social_assistant', 'professional_work',
+        'child_education', 'academic_tutoring', 'research_assistant', 'professional_work',
       ] as const;
 
       let totalRecords = 0;

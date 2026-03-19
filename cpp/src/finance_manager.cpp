@@ -58,3 +58,32 @@ FinanceReport FinanceManager::generateReport(int64_t startMs, int64_t endMs) {
     r.netSavings = r.totalIncome - r.totalExpense;
     return r;
 }
+
+nlohmann::json FinanceManager::detectAnomalies(int64_t startMs, int64_t endMs) {
+    auto txs = getTransactionsInRange(startMs, endMs);
+    // Group by category
+    std::map<std::string, std::vector<double>> catAmounts;
+    for (auto& tx : txs) {
+        if (tx.type == "expense") catAmounts[tx.category].push_back(tx.amount);
+    }
+    nlohmann::json anomalies = nlohmann::json::array();
+    for (auto& [cat, amounts] : catAmounts) {
+        if (amounts.size() < 2) continue;
+        double sum = 0, sum2 = 0;
+        for (auto a : amounts) { sum += a; sum2 += a * a; }
+        double mean = sum / amounts.size();
+        double variance = sum2 / amounts.size() - mean * mean;
+        double stddev = std::sqrt(variance > 0 ? variance : 0);
+        for (auto a : amounts) {
+            double sigma = stddev > 0 ? std::abs(a - mean) / stddev : 0;
+            if (sigma >= 2.0) {
+                anomalies.push_back({
+                    {"category", cat}, {"amount", a}, {"mean", mean},
+                    {"stddev", stddev}, {"sigma", sigma},
+                    {"severity", sigma >= 4.0 ? "critical" : sigma >= 3.0 ? "high" : "medium"}
+                });
+            }
+        }
+    }
+    return anomalies;
+}

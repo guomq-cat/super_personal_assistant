@@ -44,8 +44,11 @@ export class LocalDataStoreImpl {
   serialize<T>(data: T): string {
     return JSON.stringify(data, function (_key, value) {
       // `this[_key]` 是原始值（replacer 中 this 指向当前对象）
-      if (this[_key] instanceof Date) {
-        return { __type: 'Date', value: (this[_key] as Date).toISOString() };
+      const raw = this[_key];
+      if (raw instanceof Date) {
+        // 防御无效日期
+        const iso = isNaN(raw.getTime()) ? null : raw.toISOString();
+        return { __type: 'Date', value: iso };
       }
       return value;
     }, 2);

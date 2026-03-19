@@ -49,7 +49,7 @@ BORDER_GREEN = colors.HexColor("#1a3a2e")
 BORDER_BLUE  = colors.HexColor("#1e2a4a")
 ARROW_COLOR  = colors.HexColor("#30363d")
 
-OUTPUT = "docs/系统架构图.pdf"
+OUTPUT = "docs/architecture.pdf"
 PAGE_W, PAGE_H = landscape(A3)  # 420 x 297 mm
 
 def draw_rounded_rect(c, x, y, w, h, r=6, fill_color=None, stroke_color=None, stroke_width=1):
@@ -283,7 +283,7 @@ def generate():
     text(c, "🔀  Domain_Router  —  领域路由器", CARD_LEFT + pad3 + (CW - 2*pad3)/2,
          card_y3 + card_h3 - 6*mm, size=9, color=TEXT_WHITE, align="center")
 
-    domains = ["⏰ 时间管理", "💰 财富规划", "🏥 健康规划", "👶 儿童教育", "📚 学业辅导", "🤝 社交辅助", "💼 专业工作"]
+    domains = ["⏰ 时间管理", "💰 财富规划", "🏥 健康规划", "👶 儿童教育", "📚 学业辅导", "🔬 科研助手", "💼 专业工作"]
     dw = (CW - 4*pad3) / 7
     for i, d in enumerate(domains):
         dx = CARD_LEFT + 2*pad3 + i * dw

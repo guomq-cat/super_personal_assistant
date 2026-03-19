@@ -38,3 +38,26 @@ bool ProactiveEngine::isAppropriateTime(const std::string& userId) const {
     // Quiet hours: 22:00 - 07:00
     return hour >= 7 && hour < 22;
 }
+
+nlohmann::json ProactiveEngine::getNotificationPreferences(const std::string& userId) const {
+    auto it = preferences_.find(userId);
+    if (it != preferences_.end()) return it->second;
+    // Default preferences
+    return nlohmann::json{
+        {"enabled", true},
+        {"quietHoursStart", "22:00"},
+        {"quietHoursEnd", "07:00"},
+        {"briefingTime", "08:00"},
+        {"maxDailyNotifications", 10},
+        {"types", {
+            {"deadline_reminder", true},
+            {"health_alert", true},
+            {"finance_alert", true},
+            {"briefing", true}
+        }}
+    };
+}
+
+void ProactiveEngine::setNotificationPreferences(const std::string& userId, const nlohmann::json& prefs) {
+    preferences_[userId] = prefs;
+}

@@ -115,3 +115,87 @@ std::vector<RetrievalResult> RAGEngine::retrieve(const std::string& query, int t
     }
     return results;
 }
+
+// ── Knowledge Base Management ─────────────────────────────────────────
+
+nlohmann::json RAGEngine::createKnowledgeBase(const std::string& name, const std::string& desc, const std::string& domain) {
+    KnowledgeBase kb;
+    kb.id = generate_uuid();
+    kb.name = name;
+    kb.description = desc;
+    kb.domain = domain;
+    kb.createdAt = now_ms();
+    kb.itemCount = 0;
+    knowledgeBases_[kb.id] = kb;
+    return nlohmann::json{{"id", kb.id}, {"name", kb.name}, {"description", kb.description},
+                          {"domain", kb.domain}, {"createdAt", kb.createdAt}, {"itemCount", 0}};
+}
+
+nlohmann::json RAGEngine::listKnowledgeBases() const {
+    nlohmann::json arr = nlohmann::json::array();
+    for (auto& [id, kb] : knowledgeBases_) {
+        int count = 0;
+        for (auto& [_, doc] : documents_) if (doc.kbId == id) count++;
+        arr.push_back({{"id", kb.id}, {"name", kb.name}, {"description", kb.description},
+                       {"domain", kb.domain}, {"createdAt", kb.createdAt}, {"itemCount", count}});
+    }
+    return arr;
+}
+
+nlohmann::json RAGEngine::getKnowledgeBase(const std::string& id) const {
+    auto it = knowledgeBases_.find(id);
+    if (it == knowledgeBases_.end()) return nlohmann::json(nullptr);
+    auto& kb = it->second;
+    int count = 0;
+    for (auto& [_, doc] : documents_) if (doc.kbId == id) count++;
+    return nlohmann::json{{"id", kb.id}, {"name", kb.name}, {"description", kb.description},
+                          {"domain", kb.domain}, {"createdAt", kb.createdAt}, {"itemCount", count}};
+}
+
+void RAGEngine::deleteKnowledgeBase(const std::string& id) {
+    knowledgeBases_.erase(id);
+    for (auto it = documents_.begin(); it != documents_.end(); ) {
+        if (it->second.kbId == id) it = documents_.erase(it);
+        else ++it;
+    }
+}
+
+nlohmann::json RAGEngine::listKnowledgeItems(const std::string& kbId) const {
+    nlohmann::json arr = nlohmann::json::array();
+    for (auto& [id, doc] : documents_) {
+        if (doc.kbId == kbId || kbId.empty()) {
+            arr.push_back({{"id", id}, {"content", doc.content.substr(0, 200)},
+                           {"kbId", doc.kbId}, {"timestamp", doc.metadata.timestamp}});
+        }
+    }
+    return arr;
+}
+
+void RAGEngine::deleteKnowledgeItem(const std::string& itemId) {
+    documents_.erase(itemId);
+}
+
+std::string RAGEngine::exportKnowledgeBase(const std::string& kbId, const std::string& format) const {
+    nlohmann::json items = nlohmann::json::array();
+    for (auto& [id, doc] : documents_) {
+        if (doc.kbId == kbId || kbId.empty()) {
+            items.push_back({{"id", id}, {"content", doc.content}});
+        }
+    }
+    if (format == "markdown") {
+        std::string md = "# 知识库导出\n\n";
+        for (auto& item : items) {
+            md += "## " + item["id"].get<std::string>() + "\n\n";
+            md += item["content"].get<std::string>() + "\n\n---\n\n";
+        }
+        return md;
+    }
+    return items.dump(2);
+}
+
+nlohmann::json RAGEngine::getStats() const {
+    return nlohmann::json{
+        {"totalDocuments", (int)documents_.size()},
+        {"totalKnowledgeBases", (int)knowledgeBases_.size()}
+    };
+}

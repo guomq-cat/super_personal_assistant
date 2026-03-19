@@ -39,8 +39,9 @@ export class ChatInterfaceImpl {
    * Send a user message and get an assistant response.
    * Builds SessionContext from stored session data, routes through DomainRouter,
    * then persists both user message and assistant response.
+   * @param knowledgeBaseId 可选：指定知识库 ID，对话时结合该知识库推理
    */
-  async sendMessage(sessionId: string, message: ChatMessage): Promise<AssistantResponse> {
+  async sendMessage(sessionId: string, message: ChatMessage, knowledgeBaseId?: string): Promise<AssistantResponse> {
     const sessionData = this.loadSessionData(sessionId);
     if (!sessionData) {
       throw new Error(`Session not found: ${sessionId}`);
@@ -56,8 +57,8 @@ export class ChatInterfaceImpl {
       userPreferredModelId: this.modelSelector.getManualSelection() ?? undefined,
     };
 
-    // Route through DomainRouter
-    const response = await this.domainRouter.route(message, sessionContext);
+    // Route through DomainRouter (pass knowledgeBaseId for RAG)
+    const response = await this.domainRouter.route(message, sessionContext, knowledgeBaseId);
 
     // Append user message and assistant response to history
     sessionData.messageHistory.push(message);

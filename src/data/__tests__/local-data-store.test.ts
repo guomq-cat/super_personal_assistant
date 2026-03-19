@@ -65,7 +65,7 @@ const arbAdapterInfo = fc.record({
   modelId: fc.uuid(),
   domain: fc.constantFrom(
     'time_management', 'wealth_planning', 'health_planning',
-    'child_education', 'academic_tutoring', 'social_assistant', 'professional_work',
+    'child_education', 'academic_tutoring', 'research_assistant', 'professional_work',
   ),
   version: fc.string({ minLength: 1, maxLength: 20 }),
   baseModelVersion: fc.string({ minLength: 1, maxLength: 20 }),
