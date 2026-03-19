@@ -1,0 +1,37 @@
+{
+  "name": "super-personal-ai-assistant",
+  "version": "0.1.0",
+  "description": "超级个人AI助理智能体 - 本地化多领域多模态智能助理系统",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/",
+    "start": "npx tsx src/cli.ts",
+    "web": "node --import tsx/esm src/web/server.ts"
+  },
+  "dependencies": {
+    "@types/multer": "^2.1.0",
+    "@types/pdf-parse": "^1.1.5",
+    "chromadb": "^1.9.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "pdf-parse": "^2.4.5",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "@types/uuid": "^10.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "fast-check": "^4.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.1.0"
+  }
+}

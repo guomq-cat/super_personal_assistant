@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>超级个人AI助理</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 侧边栏 -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <span style="font-size:18px">🤖</span>
+      <h1>AI 助理</h1>
+      <span class="version">v0.1</span>
+    </div>
+
+    <button id="btn-new-session">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      新建对话
+    </button>
+
+    <div id="session-list" class="session-list"></div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-panel="chat">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        对话
+      </button>
+      <button class="nav-btn" data-panel="tasks">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        任务
+      </button>
+      <button class="nav-btn" data-panel="finance">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        财务
+      </button>
+      <button class="nav-btn" data-panel="health">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        健康
+      </button>
+      <button class="nav-btn" data-panel="knowledge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        知识库
+      </button>
+      <button class="nav-btn" data-panel="system">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        系统
+      </button>
+      <button class="nav-btn" data-panel="briefing">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        简报
+      </button>
+      <button class="nav-btn" data-panel="insights">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        洞察
+      </button>
+      <button class="nav-btn" data-panel="evolution">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        进化
+      </button>
+      <button class="nav-btn" data-panel="audit">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        审计
+      </button>
+      <button class="nav-btn" data-panel="research">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        科研
+      </button>
+    </nav>
+  </aside>
+
+  <!-- 主内容 -->
+  <main id="main-content">
+
+    <!-- 对话面板 -->
+    <section id="panel-chat" class="panel active">
+      <div class="panel-header">
+        <h2 id="chat-title">新对话</h2>
+        <div id="domain-badge" class="domain-badge hidden"></div>
+      </div>
+      <div id="messages"></div>
+      <div class="input-area">
+        <div class="input-wrap">
+          <textarea id="msg-input" placeholder="发送消息…" rows="1"></textarea>
+          <button id="btn-send" title="发送 (Enter)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+            </svg>
+          </button>
+        </div>
+        <div style="text-align:center;font-size:11px;color:var(--text-dim);margin-top:8px">
+          Enter 发送 · Shift+Enter 换行
+        </div>
+      </div>
+    </section>
+
+    <!-- 任务面板 -->
+    <section id="panel-tasks" class="panel">
+      <div class="panel-header">
+        <h2>任务管理</h2>
+      </div>
+      <div class="panel-body">
+        <div class="tool-bar">
+          <input id="task-input" type="text" placeholder="添加任务，例如：明天下午3点开会 紧急">
+          <button id="btn-add-task" class="btn-primary">添加</button>
+          <button id="btn-task-advice" class="btn-secondary">🤖 AI 建议</button>
+        </div>
+        <div id="task-advice" class="ai-advice-box hidden"></div>
+        <div class="section-title">近期任务</div>
+        <div id="task-list" class="card-list"></div>
+      </div>
+    </section>
+
+    <!-- 财务面板 -->
+    <section id="panel-finance" class="panel">
+      <div class="panel-header">
+        <h2>财务管理</h2>
+      </div>
+      <div class="panel-body">
+        <div class="tool-bar">
+          <select id="fin-type">
+            <option value="expense">支出</option>
+            <option value="income">收入</option>
+          </select>
+          <input id="fin-amount" type="number" placeholder="金额" step="0.01" style="max-width:120px">
+          <input id="fin-category" type="text" placeholder="类别（如：餐饮）">
+          <button id="btn-add-finance" class="btn-primary">记录</button>
+          <button id="btn-finance-advice" class="btn-secondary">🤖 AI 分析</button>
+        </div>
+        <div id="finance-advice" class="ai-advice-box hidden"></div>
+        <div class="section-title">本月概览</div>
+        <div id="finance-report" class="report-card"></div>
+        <div class="section-title" style="margin-top:12px">异常检测</div>
+        <div id="finance-anomalies" class="card-list"></div>
+      </div>
+    </section>
+
+    <!-- 健康面板 -->
+    <section id="panel-health" class="panel">
+      <div class="panel-header">
+        <h2>健康管理</h2>
+      </div>
+      <div class="panel-body">
+        <div class="tool-bar">
+          <select id="health-type">
+            <option value="weight">体重 (kg)</option>
+            <option value="sleep">睡眠 (小时)</option>
+            <option value="blood_pressure">血压 (收缩/舒张)</option>
+          </select>
+          <input id="health-value" type="text" placeholder="数值">
+          <button id="btn-add-health" class="btn-primary">记录</button>
+          <button id="btn-health-advice" class="btn-secondary">🤖 AI 建议</button>
+        </div>
+        <div id="health-advice" class="ai-advice-box hidden"></div>
+        <div class="section-title">本月健康报告</div>
+        <div id="health-report-card" class="report-card"></div>
+        <div class="section-title" style="margin-top:12px">记录</div>
+        <div id="health-records" class="card-list"></div>
+      </div>
+    </section>
+
+    <!-- 知识库面板 -->
+    <section id="panel-knowledge" class="panel">
+      <div class="panel-header">
+        <h2>知识库</h2>
+        <button id="btn-create-kb" class="btn-primary" style="padding:5px 14px;font-size:12px">+ 新建知识库</button>
+      </div>
+      <div class="panel-body">
+        <!-- 知识库列表 -->
+        <div class="section-title">我的知识库 <span style="font-size:11px;color:var(--text-dim);font-weight:400">点击知识库卡片可导入内容</span></div>
+        <div id="kb-list" class="card-list"></div>
+
+        <!-- 当前知识库操作 -->
+        <div id="kb-active-section" style="display:none">
+          <div class="section-title" style="margin-top:16px">
+            当前知识库：<span id="kb-active-name" style="color:var(--accent);font-weight:600"></span>
+            <button id="btn-kb-close" class="btn-secondary" style="margin-left:8px;padding:2px 8px;font-size:11px">关闭</button>
+          </div>
+          <div style="margin-top:8px">
+            <div style="display:flex;gap:8px;margin-bottom:6px;align-items:center">
+              <label id="btn-kb-file-label" class="btn-secondary" style="padding:5px 12px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                选择文件
+                <input id="kb-file-input" type="file" multiple accept=".txt,.md,.markdown,.json,.csv,.html,.xml,.log,.py,.js,.ts,.java,.c,.cpp,.go,.rs,.yaml,.yml,.toml,.ini,.conf,.pdf,.png,.jpg,.jpeg,.gif,.webp,.bmp,.mp3,.wav,.ogg,.m4a,.aac,.flac" style="display:none">
+              </label>
+              <span id="kb-file-name" style="font-size:12px;color:var(--text-dim)">支持 txt / md / pdf / 图片 / 音频 / 代码文件等</span>
+              <button id="btn-kb-clear" class="btn-secondary" style="padding:4px 10px;font-size:11px;margin-left:auto;display:none">清空</button>
+            </div>
+            <div class="tool-bar">
+              <textarea id="kb-content" placeholder="粘贴文本，或点击「选择文件」读取本机文件内容（PDF/图片/音频将自动上传处理）…" style="min-height:100px"></textarea>
+              <button id="btn-kb-ingest" class="btn-primary" style="align-self:flex-end">导入</button>
+            </div>
+          </div>
+          <div class="tool-bar" style="margin-top:8px">
+            <input id="kb-query" type="text" placeholder="搜索当前知识库…">
+            <button id="btn-kb-search" class="btn-primary">搜索</button>
+          </div>
+          <div id="kb-results" class="card-list" style="margin-top:8px"></div>
+          <div class="section-title" style="margin-top:12px">知识条目</div>
+          <div id="kb-items-list" class="card-list"></div>
+        </div>
+
+        <!-- 全局搜索 -->
+        <div class="section-title" style="margin-top:16px">全局搜索</div>
+        <div class="tool-bar">
+          <input id="kb-global-query" type="text" placeholder="跨知识库搜索…">
+          <button id="btn-kb-global-search" class="btn-primary">搜索</button>
+        </div>
+        <div id="kb-global-results" class="card-list"></div>
+      </div>
+    </section>
+
+    <!-- 系统面板 -->
+    <section id="panel-system" class="panel">
+      <div class="panel-header">
+        <h2>系统状态</h2>
+      </div>
+      <div class="panel-body">
+        <div class="section-title">LLM 配置</div>
+        <div id="llm-config-card" class="llm-config-card">
+          <div class="llm-config-header">
+            <span id="llm-status-dot" class="llm-dot llm-dot-unknown"></span>
+            <span id="llm-status-text">检测中…</span>
+            <button id="btn-test-llm" class="btn-secondary" style="margin-left:auto;padding:5px 12px;font-size:12px">测试连接</button>
+          </div>
+          <div id="llm-config-detail" class="llm-config-detail"></div>
+          <div id="llm-test-result" class="llm-test-result hidden"></div>
+          <div class="llm-config-hint">
+            配置：<code>LLM_BACKEND=ollama|claude|deepseek|qwen|ernie|minimax LLM_API_KEY=xxx npm run web</code>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-top:16px">模型选择</div>
+        <div id="model-selection-card" class="card" style="padding:14px 16px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <span id="model-sel-mode-badge" class="tag tag-blue">自动</span>
+            <span id="model-sel-info" style="font-size:13px;color:var(--text-secondary)">由系统根据任务自动选择</span>
+            <button id="btn-model-sel-reset" class="btn-secondary" style="margin-left:auto;padding:4px 10px;font-size:11px;display:none">重置为自动</button>
+          </div>
+          <div id="model-sel-list" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+
+        <div class="section-title" style="margin-top:16px">运行状态</div>
+        <div id="system-status" class="system-grid"></div>
+
+        <div class="section-title" style="margin-top:16px">已注册模型</div>
+        <div id="model-list" class="card-list"></div>
+
+        <div class="section-title" style="margin-top:16px">安全设置</div>
+        <div class="card" style="padding:14px 16px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:13px;color:var(--text-secondary)">年龄模式：</span>
+              <button id="btn-age-adult" class="btn-secondary active-mode" style="padding:4px 12px;font-size:12px">成人</button>
+              <button id="btn-age-child" class="btn-secondary" style="padding:4px 12px;font-size:12px">儿童</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:13px;color:var(--text-secondary)">严格程度：</span>
+              <select id="sel-strictness" style="font-size:12px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg)">
+                <option value="low">宽松</option>
+                <option value="medium" selected>中等</option>
+                <option value="high">严格</option>
+              </select>
+            </div>
+          </div>
+          <div id="safety-stats" style="margin-top:10px;font-size:12px;color:var(--text-dim)"></div>
+        </div>
+
+        <div class="section-title" style="margin-top:16px">自定义安全规则</div>
+        <div class="card" style="padding:14px 16px">
+          <div class="tool-bar" style="margin-bottom:10px">
+            <input id="rule-name" type="text" placeholder="规则名称" style="max-width:140px">
+            <input id="rule-pattern" type="text" placeholder="关键词或正则">
+            <select id="rule-action" style="font-size:12px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);max-width:80px">
+              <option value="block">拦截</option>
+              <option value="warn">警告</option>
+            </select>
+            <button id="btn-add-rule" class="btn-primary" style="padding:5px 12px;font-size:12px">添加</button>
+          </div>
+          <div id="custom-rules-list" class="card-list" style="max-height:200px;overflow-y:auto"></div>
+        </div>
+
+        <div class="section-title" style="margin-top:16px">混合云模式</div>
+        <div class="card" style="padding:14px 16px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:13px;color:var(--text-secondary)">云端 API：</span>
+            <button id="btn-hybrid-toggle" class="btn-secondary" style="padding:4px 14px;font-size:12px">已禁用</button>
+            <span id="hybrid-cost-info" style="font-size:12px;color:var(--text-dim);margin-left:auto"></span>
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:var(--text-dim)">
+            启用后可使用 Claude、DeepSeek 等云端模型，隐私过滤器自动保护敏感信息
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 每日简报面板 -->
+    <section id="panel-briefing" class="panel">
+      <div class="panel-header">
+        <h2>每日简报</h2>
+        <button id="btn-refresh-briefing" class="btn-secondary" style="padding:5px 14px;font-size:12px">🔄 刷新</button>
+      </div>
+      <div class="panel-body">
+        <div id="briefing-loading" class="ai-advice-box loading" style="display:none">AI 生成简报中…</div>
+        <div id="briefing-content"></div>
+        <div class="section-title" style="margin-top:16px">通知提醒</div>
+        <div id="notifications-list" class="card-list"></div>
+        <div class="section-title" style="margin-top:16px">通知偏好设置</div>
+        <div class="card" style="padding:14px 16px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <span style="font-size:13px;color:var(--text-secondary)">通知开关：</span>
+            <button id="btn-notif-toggle" class="btn-secondary" style="padding:4px 14px;font-size:12px">已启用</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+            <span style="font-size:13px;color:var(--text-secondary)">免打扰：</span>
+            <input id="notif-quiet-start" type="time" value="22:00" style="font-size:12px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg)">
+            <span style="font-size:12px;color:var(--text-dim)">至</span>
+            <input id="notif-quiet-end" type="time" value="07:00" style="font-size:12px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg)">
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <span style="font-size:13px;color:var(--text-secondary)">简报时间：</span>
+            <input id="notif-briefing-time" type="time" value="08:00" style="font-size:12px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg)">
+            <span style="font-size:13px;color:var(--text-secondary);margin-left:10px">每日上限：</span>
+            <input id="notif-max-daily" type="number" value="10" min="1" max="50" style="font-size:12px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg);width:60px">
+          </div>
+          <button id="btn-save-notif-prefs" class="btn-primary" style="padding:5px 14px;font-size:12px">保存设置</button>
+          <span id="notif-prefs-saved" style="font-size:12px;color:var(--data-green);margin-left:8px;display:none">✓ 已保存</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 跨领域洞察面板 -->
+    <section id="panel-insights" class="panel">
+      <div class="panel-header">
+        <h2>跨领域洞察</h2>
+        <button id="btn-refresh-insights" class="btn-secondary" style="padding:5px 14px;font-size:12px">🔄 分析</button>
+      </div>
+      <div class="panel-body">
+        <div id="insights-loading" class="ai-advice-box loading" style="display:none">AI 分析跨领域关联中…</div>
+        <div id="insights-list" class="card-list"></div>
+        <div class="section-title" style="margin-top:16px">月度报告</div>
+        <div id="monthly-report" class="card-list"></div>
+      </div>
+    </section>
+
+    <!-- 进化追踪面板 -->
+    <section id="panel-evolution" class="panel">
+      <div class="panel-header">
+        <h2>AI 进化追踪</h2>
+        <button id="btn-refresh-evolution" class="btn-secondary" style="padding:5px 14px;font-size:12px">🔄 刷新</button>
+      </div>
+      <div class="panel-body">
+        <div class="section-title">满意度趋势</div>
+        <div id="satisfaction-trend" class="card-list"></div>
+        <div class="section-title" style="margin-top:16px">本月进化报告</div>
+        <div id="evolution-report" class="card-list"></div>
+      </div>
+    </section>
+
+    <!-- 审计日志面板 -->
+    <section id="panel-audit" class="panel">
+      <div class="panel-header">
+        <h2>审计日志</h2>
+        <div style="display:flex;gap:8px">
+          <button id="btn-export-audit-json" class="btn-secondary" style="padding:5px 12px;font-size:12px">导出 JSON</button>
+          <button id="btn-export-audit-csv" class="btn-secondary" style="padding:5px 12px;font-size:12px">导出 CSV</button>
+          <button id="btn-refresh-audit" class="btn-secondary" style="padding:5px 12px;font-size:12px">🔄 刷新</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="section-title">统计摘要</div>
+        <div id="audit-summary" class="system-grid"></div>
+        <div class="section-title" style="margin-top:16px">
+          日志记录
+          <span style="margin-left:10px">
+            <select id="audit-filter-type" style="font-size:12px;padding:3px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg)">
+              <option value="">全部类型</option>
+              <option value="safety_block">安全拦截</option>
+              <option value="sensitive_advice">敏感建议</option>
+              <option value="prompt_injection">注入检测</option>
+            </select>
+          </span>
+        </div>
+        <div id="audit-logs-list" class="card-list"></div>
+      </div>
+    </section>
+
+    <!-- 科研面板 -->
+    <section id="panel-research" class="panel">
+      <div class="panel-header">
+        <h2>科研助手</h2>
+        <span id="pb-status-badge" style="font-size:11px;padding:3px 8px;border-radius:12px;background:var(--bg-secondary);color:var(--text-dim)">PaperBanana 检测中…</span>
+      </div>
+      <div class="panel-body">
+
+        <!-- 论文搜索 -->
+        <div class="section-title">论文搜索 <span style="font-size:11px;color:var(--text-dim);font-weight:400">Semantic Scholar · arXiv</span></div>
+        <div class="tool-bar">
+          <input id="research-query" type="text" placeholder="搜索论文，例如：transformer attention mechanism">
+          <select id="research-source" style="font-size:12px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg)">
+            <option value="semantic_scholar">Semantic Scholar</option>
+            <option value="arxiv">arXiv</option>
+          </select>
+          <input id="research-limit" type="number" value="8" min="1" max="20" style="width:60px;font-size:12px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg)">
+          <button id="btn-research-search" class="btn-primary">搜索</button>
+        </div>
+        <div id="research-results" class="card-list" style="margin-top:8px"></div>
+
+        <!-- 引用分析 -->
+        <div class="section-title" style="margin-top:16px">引用分析</div>
+        <div class="tool-bar">
+          <input id="research-paper-id" type="text" placeholder="Semantic Scholar Paper ID（从搜索结果点击获取）">
+          <button id="btn-research-citations" class="btn-secondary">引用该文</button>
+          <button id="btn-research-references" class="btn-secondary">参考文献</button>
+        </div>
+        <div id="research-citation-results" class="card-list" style="margin-top:8px"></div>
+        <div id="research-trends" style="margin-top:8px"></div>
+
+        <!-- PaperBanana 图表生成 -->
+        <div class="section-title" style="margin-top:16px">
+          学术图表生成
+          <span style="font-size:11px;color:var(--text-dim);font-weight:400">PaperBanana 多智能体论文配图</span>
+        </div>
+        <div id="pb-install-hint" style="display:none;margin-bottom:8px;padding:10px 14px;background:var(--bg-secondary);border-radius:8px;font-size:12px;color:var(--text-secondary)"></div>
+        <div class="tool-bar" style="flex-direction:column;align-items:stretch;gap:8px">
+          <textarea id="pb-method-text" placeholder="粘贴方法描述文本，例如：We propose a transformer-based encoder-decoder architecture with sparse attention routing..." style="min-height:80px"></textarea>
+          <input id="pb-caption" type="text" placeholder="图表标题，例如：Overview of our encoder-decoder framework">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <select id="pb-type" style="font-size:12px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg)">
+              <option value="diagram">方法论图</option>
+              <option value="plot">统计图</option>
+            </select>
+            <select id="pb-provider" style="font-size:12px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg)">
+              <option value="openai">OpenAI</option>
+              <option value="gemini">Gemini (免费)</option>
+            </select>
+            <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer">
+              <input type="checkbox" id="pb-optimize"> 输入优化
+            </label>
+            <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer">
+              <input type="checkbox" id="pb-auto"> 自动迭代
+            </label>
+            <button id="btn-pb-generate" class="btn-primary" style="margin-left:auto">生成图表</button>
+            <button id="btn-pb-plot-code" class="btn-secondary">生成绘图代码</button>
+          </div>
+        </div>
+        <div id="pb-result" style="margin-top:8px"></div>
+
+        <!-- AgentSkills -->
+        <div class="section-title" style="margin-top:16px">
+          AgentSkills
+          <span style="font-size:11px;color:var(--text-dim);font-weight:400">OpenClaw 风格工具调用</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
+          <select id="skill-select" style="font-size:12px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);flex:1"></select>
+          <button id="btn-skill-run" class="btn-primary" style="padding:5px 14px;font-size:12px">执行</button>
+        </div>
+        <textarea id="skill-args" placeholder='参数 JSON，例如：{"path": "/tmp"}' style="width:100%;min-height:60px;font-family:monospace;font-size:12px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);resize:vertical;box-sizing:border-box"></textarea>
+        <div id="skill-result" style="margin-top:8px"></div>
+        <div class="section-title" style="margin-top:12px">已注册 Skills</div>
+        <div id="skills-list" class="card-list"></div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

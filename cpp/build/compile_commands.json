@@ -1,0 +1,200 @@
+[
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/main.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/main.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/main.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/main.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/uuid.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/uuid.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/uuid.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/uuid.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/encryption.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/encryption.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/encryption.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/encryption.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/local_data_store.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/local_data_store.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/local_data_store.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/local_data_store.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/model_registry.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/model_registry.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/model_registry.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/model_registry.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/model_selector.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/model_selector.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/model_selector.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/model_selector.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/lora_adapter_manager.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/lora_adapter_manager.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/lora_adapter_manager.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/lora_adapter_manager.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/speculative_decoder.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/speculative_decoder.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/speculative_decoder.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/speculative_decoder.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/rag_engine.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/rag_engine.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/rag_engine.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/rag_engine.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/domain_router.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/domain_router.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/domain_router.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/domain_router.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/chat_interface.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/chat_interface.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/chat_interface.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/chat_interface.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/task_manager.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/task_manager.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/task_manager.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/task_manager.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/finance_manager.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/finance_manager.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/finance_manager.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/finance_manager.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/health_manager.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/health_manager.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/health_manager.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/health_manager.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/resource_manager.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/resource_manager.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/resource_manager.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/resource_manager.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/privacy_filter.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/privacy_filter.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/privacy_filter.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/privacy_filter.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/cloud_api_provider.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/cloud_api_provider.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/cloud_api_provider.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/cloud_api_provider.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/ethical_policy.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/ethical_policy.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/ethical_policy.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/ethical_policy.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/content_safety_guard.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/content_safety_guard.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/content_safety_guard.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/content_safety_guard.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/audit_logger.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/audit_logger.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/audit_logger.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/audit_logger.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/proactive_engine.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/proactive_engine.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/proactive_engine.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/proactive_engine.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/cross_domain_analyzer.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/cross_domain_analyzer.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/cross_domain_analyzer.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/cross_domain_analyzer.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/evolution_tracker.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/evolution_tracker.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/evolution_tracker.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/evolution_tracker.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/error_handler.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/error_handler.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/error_handler.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/error_handler.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/fine_tuning_engine.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/fine_tuning_engine.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/fine_tuning_engine.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/fine_tuning_engine.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/model_update_manager.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/model_update_manager.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/model_update_manager.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/model_update_manager.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/multimodal_engine.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/multimodal_engine.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/multimodal_engine.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/multimodal_engine.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/clip_embedder.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/clip_embedder.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/clip_embedder.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/clip_embedder.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/stt_engine.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/stt_engine.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/stt_engine.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/stt_engine.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/tts_engine.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/tts_engine.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/tts_engine.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/tts_engine.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/llm_provider.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/llm_provider.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/llm_provider.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/llm_provider.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/ai_agent.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/ai_agent.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/ai_agent.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/ai_agent.cpp.o"
+},
+{
+  "directory": "/Users/maokun/maokun/code/super_personal_assistant/cpp/build",
+  "command": "/usr/bin/c++ -DCPPHTTPLIB_OPENSSL_SUPPORT -DCPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO -DCPPHTTPLIB_ZLIB_SUPPORT -I/Users/maokun/maokun/code/super_personal_assistant/cpp/include -isystem /opt/homebrew/include  -Wno-deprecated-declarations -O3 -DNDEBUG -std=gnu++17 -arch arm64 -o CMakeFiles/ai_assistant.dir/src/server.cpp.o -c /Users/maokun/maokun/code/super_personal_assistant/cpp/src/server.cpp",
+  "file": "/Users/maokun/maokun/code/super_personal_assistant/cpp/src/server.cpp",
+  "output": "CMakeFiles/ai_assistant.dir/src/server.cpp.o"
+}
+]
